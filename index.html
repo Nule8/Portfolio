@@ -1050,14 +1050,16 @@
     a.addEventListener('click', function (e) {
       if (!inApp) return;                     // public site: the mail client opens
       e.preventDefault();
-      var manualId = a.getAttribute('data-manual');
-      if (manualId) showManual(manualId);
+      var manualId = a.getAttribute('data-manual') || 'mailManual';
       if (a.id === 'mailBtn' && mailPanel) {
         mailPanel.hidden = false;
         mailPanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
         toast('문구를 길게 눌러 복사해 보내 주세요');
       } else {
-        toast('앱에서는 메일 앱이 열리지 않아요 · 주소를 복사해 주세요');
+        var box = document.getElementById(manualId);
+        showManual(manualId);
+        if (box) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        toast('메일 앱이 열리지 않아요 · 주소를 복사해 보내 주세요');
       }
     });
   });
