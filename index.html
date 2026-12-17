@@ -1356,6 +1356,11 @@ window.thumbErr = function (img) {
     manualInput.value = text;
     try { manualInput.focus({ preventScroll: true }); } catch (e) {}
     try { manualInput.select(); } catch (e) {}
+    try {
+      manual.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    } catch (e) {
+      try { manual.scrollIntoView(); } catch (e2) {}
+    }
   }
 
   Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (btn) {
