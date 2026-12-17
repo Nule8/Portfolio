@@ -12,21 +12,6 @@
 <meta property="og:description" content="강유빈(눌이) · 영상편집자 · 영상 편집 작업 포트폴리오." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230EA5E9'/%3E%3Cpath d='M22 44V20l20 24V20' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
 <link rel="stylesheet" href="fonts.css" />
-<script>
-/* 썸네일이 뜨지 않을 때: 유튜브 썸네일 → 그라데이션 카드 (미니앱은 외부 네트워크가 막혀 있어 마지막 단계로 바로 간다) */
-window.thumbErr = function (img) {
-  var step = +(img.getAttribute('data-step') || 0);
-  if (step === 0 && img.getAttribute('data-yt')) {
-    img.setAttribute('data-step', '1');
-    img.src = 'https://i.ytimg.com/vi/' + img.getAttribute('data-yt') + '/hqdefault.jpg';
-    return;
-  }
-  img.setAttribute('data-step', '2');
-  img.style.display = 'none';
-  var box = img.parentNode;
-  if (box) box.classList.add('noimg');
-};
-</script>
 <style>
   /* ============ tokens ============ */
   :root{
@@ -318,137 +303,41 @@ window.thumbErr = function (img) {
   }
   .row .copy{margin-left:auto}
 
-  /* ============ featured ============ */
+  /* ============ empty slots ============ */
   .feat-grid{
     display:grid;
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:18px;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:16px;
   }
   @media (max-width:800px){
-    .feat-grid{grid-template-columns:minmax(0,1fr);gap:14px}
+    .feat-grid{grid-template-columns:minmax(0,1fr);gap:12px}
   }
-  .feat{
-    display:block;
-    min-width:0;
-    text-decoration:none;
-    color:inherit;
-    background:var(--card);
-    border:1px solid var(--line);
-    border-radius:14px;
-    overflow:hidden;
-    transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;
-  }
-  .feat:hover{
-    transform:translateY(-2px);
-    border-color:var(--accent-edge);
-    box-shadow:0 18px 40px -30px rgba(2,132,199,.8);
-  }
-  .feat-big{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr)}
-  @media (max-width:800px){
-    .feat-big{grid-template-columns:minmax(0,1fr)}
-  }
-
-  .thumb{
+  .slot{
     position:relative;
-    display:block;
-    aspect-ratio:16/9;
-    background:var(--soft);
-    overflow:hidden;
-  }
-  .feat-big .thumb{aspect-ratio:auto;min-height:280px}
-  @media (max-width:800px){
-    .feat-big .thumb{aspect-ratio:16/9;min-height:0}
-  }
-  .thumb img{
-    position:absolute;
-    inset:0;
-    display:block;
-    width:100%;
-    height:100%;
-    object-fit:cover;
-    transition:transform .55s ease;
-  }
-  .feat:hover .thumb img{transform:scale(1.035)}
-  .thumb .scrim{
-    position:absolute;
-    inset:0;
-    background:linear-gradient(180deg,rgba(6,20,32,.02) 45%,rgba(6,20,32,.5));
-    pointer-events:none;
-  }
-  .badge{
-    position:absolute;
-    top:12px;left:12px;
-    padding:3px 8px;
-    border-radius:5px;
-    background:rgba(255,255,255,.92);
-    color:#0B1118;
-    font-size:10.5px;
-    font-weight:700;
-    letter-spacing:.1em;
-    font-variant-numeric:tabular-nums;
-  }
-  .play{
-    position:absolute;
-    left:12px;bottom:12px;
-    display:inline-flex;
-    align-items:center;
-    gap:8px;
-    padding:6px 13px 6px 11px;
-    border-radius:999px;
-    background:rgba(255,255,255,.94);
-    color:#0B1118;
-    font-size:11.5px;
-    font-weight:700;
-  }
-  .play::before{
-    content:"";
-    width:0;height:0;
-    border-style:solid;
-    border-width:5px 0 5px 8px;
-    border-color:transparent transparent transparent currentColor;
-  }
-  .thumb.noimg{
-    background:linear-gradient(135deg,#0284C7,#0EA5E9 45%,#7DD3FC 100%);
-  }
-  .thumb.noimg::before{
-    content:attr(data-label);
-    position:absolute;
-    inset:0;
     display:grid;
     place-items:center;
-    padding:0 16px;
-    text-align:center;
-    color:#fff;
-    font-size:12.5px;
-    font-weight:700;
-    letter-spacing:.06em;
-    text-shadow:0 1px 3px rgba(0,0,0,.28);
-  }
-  .thumb.noimg .badge,.thumb.noimg .scrim{display:none}
-
-  .feat-body{
-    padding:15px 18px 18px;
     min-width:0;
+    aspect-ratio:16/9;
+    border:1px dashed var(--line);
+    border-radius:14px;
+    background:var(--soft);
   }
-  .feat-big .feat-body{padding:22px 24px 24px;display:flex;flex-direction:column;justify-content:center}
-  @media (max-width:800px){
-    .feat-big .feat-body{padding:15px 18px 18px}
-  }
-  .kicker{
-    font-size:11.5px;
+  .slot .no{
+    position:absolute;
+    top:12px;left:14px;
+    font-size:10.5px;
     font-weight:700;
-    letter-spacing:.06em;
-    color:var(--accent-ink);
+    letter-spacing:.12em;
+    color:var(--mute);
+    font-variant-numeric:tabular-nums;
   }
-  .feat h3{
-    margin-top:6px;
-    font-family:var(--display);
-    font-weight:700;
-    font-size:clamp(16.5px,3.2vw,20px);
-    line-height:1.36;
-    letter-spacing:-0.025em;
+  .slot .lbl{
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:.14em;
+    color:var(--mute);
   }
-  .feat-big h3{font-size:clamp(19px,3.6vw,26px)}
+
   /* ============ category rows ============ */
   .catnav{
     display:flex;
@@ -499,12 +388,6 @@ window.thumbErr = function (img) {
     letter-spacing:.14em;
     color:var(--mute);
   }
-  .cat-head .cnt{
-    font-size:11.5px;
-    font-weight:700;
-    color:var(--accent-ink);
-    font-variant-numeric:tabular-nums;
-  }
   .arrows{display:flex;gap:6px;flex:0 0 auto}
   .arrows button{
     width:32px;height:32px;
@@ -550,104 +433,12 @@ window.thumbErr = function (img) {
     }
   }
 
-  .vcard{
+  .rail .slot{
     flex:0 0 auto;
     width:clamp(232px,66vw,300px);
-    min-width:0;
-    scroll-snap-align:start;
-    text-decoration:none;
-    color:inherit;
-  }
-  .vthumb{
-    position:relative;
-    display:block;
-    aspect-ratio:16/9;
-    border:1px solid var(--line);
     border-radius:11px;
-    overflow:hidden;
-    background:var(--soft);
-    transition:border-color .2s ease,transform .25s ease,box-shadow .25s ease;
+    scroll-snap-align:start;
   }
-  .vcard:hover .vthumb{
-    border-color:var(--accent-edge);
-    transform:translateY(-2px);
-    box-shadow:0 14px 30px -26px rgba(2,132,199,.9);
-  }
-  .vthumb img{
-    position:absolute;
-    inset:0;
-    display:block;
-    width:100%;
-    height:100%;
-    object-fit:cover;
-    transition:transform .45s ease;
-  }
-  .vcard:hover .vthumb img{transform:scale(1.04)}
-  .vsrc{
-    position:absolute;
-    right:7px;bottom:7px;
-    display:inline-flex;
-    align-items:center;
-    gap:4px;
-    padding:2px 7px;
-    border-radius:4px;
-    background:rgba(11,17,24,.72);
-    color:#fff;
-    font-size:10px;
-    font-weight:700;
-    letter-spacing:.04em;
-  }
-  .vsrc::before{
-    content:"";
-    width:0;height:0;
-    border-style:solid;
-    border-width:3.5px 0 3.5px 6px;
-    border-color:transparent transparent transparent #fff;
-  }
-  .vthumb.noimg{background:linear-gradient(135deg,#0284C7,#0EA5E9 50%,#7DD3FC 100%)}
-  .vthumb.noimg::before{
-    content:attr(data-label);
-    position:absolute;
-    inset:0;
-    display:grid;
-    place-items:center;
-    padding:0 12px;
-    text-align:center;
-    color:#fff;
-    font-size:11px;
-    font-weight:700;
-    letter-spacing:.05em;
-    text-shadow:0 1px 3px rgba(0,0,0,.25);
-  }
-  .vthumb.noimg .vsrc{display:none}
-
-  .vmeta{display:block;padding:9px 2px 0;min-width:0}
-  .vtag{
-    display:block;
-    font-size:10.5px;
-    font-weight:700;
-    letter-spacing:.05em;
-    color:var(--accent-ink);
-    white-space:nowrap;
-    overflow:hidden;
-    text-overflow:ellipsis;
-  }
-  .vtitle{
-    display:-webkit-box;
-    -webkit-line-clamp:2;
-    -webkit-box-orient:vertical;
-    overflow:hidden;
-    margin-top:3px;
-    font-size:12.8px;
-    font-weight:600;
-    line-height:1.5;
-    letter-spacing:-0.015em;
-  }
-
-  /* reels (9:16) */
-  .rail.reels .vcard{width:clamp(148px,40vw,178px)}
-  .rail.reels .vthumb{aspect-ratio:9/16}
-  .rail.reels .vtitle{-webkit-line-clamp:1}
 
   /* ============ contact ============ */
   .contact{border-bottom:1px solid var(--line)}
@@ -783,46 +574,18 @@ window.thumbErr = function (img) {
       </div>
 
       <div class="feat-grid">
-
-        <a class="feat feat-big" href="https://youtu.be/zVJlOjUtw-Y" target="_blank" rel="noopener noreferrer">
-          <div class="thumb" data-label="주일한국대사관 · 캉캉Tube">
-            <img src="thumbs/embassy-01.jpg" data-yt="zVJlOjUtw-Y" alt="주일한국대사관 캉캉Tube — 본장의 떡볶이 먹어보기 EP.01 썸네일" onerror="thumbErr(this)" />
-            <span class="scrim"></span>
-            <span class="badge">PROJECT 01</span>
-            <span class="play">영상 보기</span>
-          </div>
-          <div class="feat-body">
-            <span class="kicker">주일한국대사관 · 캉캉Tube (カンカンTube)</span>
-            <h3>롱폼 편집 10편</h3>
-          </div>
-        </a>
-
-        <a class="feat" href="https://youtu.be/hxrknltBjYk" target="_blank" rel="noopener noreferrer">
-          <div class="thumb" data-label="걱정말아요 서울">
-            <img src="thumbs/seoul-01.jpg" data-yt="hxrknltBjYk" alt="걱정말아요 서울 — 황현희 편 썸네일" onerror="thumbErr(this)" />
-            <span class="scrim"></span>
-            <span class="badge">PROJECT 02</span>
-            <span class="play">영상 보기</span>
-          </div>
-          <div class="feat-body">
-            <span class="kicker">걱정말아요 서울 (2021 – 2024)</span>
-            <h3>토크 롱폼 편집</h3>
-          </div>
-        </a>
-
-        <a class="feat" href="https://youtu.be/Oi8rSUNryhU" target="_blank" rel="noopener noreferrer">
-          <div class="thumb" data-label="동갑내기영농일기">
-            <img src="thumbs/farm-01.jpg" data-yt="Oi8rSUNryhU" alt="동갑내기영농일기 — 예비소집일 편 썸네일" onerror="thumbErr(this)" />
-            <span class="scrim"></span>
-            <span class="badge">PROJECT 03</span>
-            <span class="play">영상 보기</span>
-          </div>
-          <div class="feat-body">
-            <span class="kicker">동갑내기영농일기</span>
-            <h3>일상 브이로그 편집</h3>
-          </div>
-        </a>
-
+        <div class="slot">
+          <span class="no">01</span>
+          <span class="lbl">준비 중</span>
+        </div>
+        <div class="slot">
+          <span class="no">02</span>
+          <span class="lbl">준비 중</span>
+        </div>
+        <div class="slot">
+          <span class="no">03</span>
+          <span class="lbl">준비 중</span>
+        </div>
       </div>
     </section>
 
@@ -845,7 +608,7 @@ window.thumbErr = function (img) {
         <article class="cat" id="cat-talk">
           <div class="cat-head">
             <div class="tt">
-              <h3>저챗 <span class="en">TALK</span> <span class="cnt">4편</span></h3>
+              <h3>저챗 <span class="en">TALK</span></h3>
             </div>
             <div class="arrows">
               <button type="button" data-dir="-1" aria-label="저챗 이전 작업물">
@@ -858,49 +621,10 @@ window.thumbErr = function (img) {
           </div>
 
           <div class="rail" data-rail aria-label="저챗 작업물 목록">
-            <a class="vcard" href="https://youtu.be/hxrknltBjYk" target="_blank" rel="noopener noreferrer">
-              <span class="vthumb" data-label="걱정말아요 서울">
-                <img src="thumbs/seoul-01.jpg" data-yt="hxrknltBjYk" alt="걱정말아요 서울 — 서울시 라면 편 썸네일" loading="lazy" onerror="thumbErr(this)" />
-                <span class="vsrc">YouTube</span>
-              </span>
-              <span class="vmeta">
-                <span class="vtag">걱정말아요 서울</span>
-                <span class="vtitle">"끓여오세요!" 방송 중 서울시 라면 먹고 싶다고 생떼부리는 황현희 (f. 서울시 굿즈, 하슈랜드)｜걱말서 풀버전</span>
-              </span>
-            </a>
-
-            <a class="vcard" href="https://youtu.be/-DiNyzJn5ew" target="_blank" rel="noopener noreferrer">
-              <span class="vthumb" data-label="걱정말아요 서울">
-                <img src="thumbs/seoul-02.jpg" data-yt="-DiNyzJn5ew" alt="걱정말아요 서울 — 디지털 약자 편 썸네일" loading="lazy" onerror="thumbErr(this)" />
-                <span class="vsrc">YouTube</span>
-              </span>
-              <span class="vmeta">
-                <span class="vtag">걱정말아요 서울</span>
-                <span class="vtitle">야구 예매, 키오스크 주문 등 소외된 디지털 약자 증가 해결 방법이 있다?!｜걱말서 풀버전</span>
-              </span>
-            </a>
-
-            <a class="vcard" href="https://youtu.be/SbZlz3XJco0" target="_blank" rel="noopener noreferrer">
-              <span class="vthumb" data-label="걱정말아요 서울">
-                <img src="thumbs/seoul-03.jpg" data-yt="SbZlz3XJco0" alt="걱정말아요 서울 — 그림 심리 테스트 편 썸네일" loading="lazy" onerror="thumbErr(this)" />
-                <span class="vsrc">YouTube</span>
-              </span>
-              <span class="vmeta">
-                <span class="vtag">걱정말아요 서울</span>
-                <span class="vtitle">그림 심리 테스트 불신하던 황현희가 맹신하게 된 사연은?! (f. 미술치료사 유지연)｜걸말서 풀버전</span>
-              </span>
-            </a>
-
-            <a class="vcard" href="https://youtu.be/NxjHG9JQuRs" target="_blank" rel="noopener noreferrer">
-              <span class="vthumb" data-label="주일한국대사관 · 캉캉Tube">
-                <img src="thumbs/embassy-03.jpg" data-yt="NxjHG9JQuRs" alt="주일한국대사관 캉캉Tube — 한국 대학생 본음 토크 썸네일" loading="lazy" onerror="thumbErr(this)" />
-                <span class="vsrc">YouTube</span>
-              </span>
-              <span class="vmeta">
-                <span class="vtag">주일한국대사관 캉캉Tube</span>
-                <span class="vtitle">韓国の大学生と本音トーク！文化、学び、そして生活のリアル</span>
-              </span>
-            </a>
+            <div class="slot"><span class="lbl">업데이트 예정</span></div>
+            <div class="slot"><span class="lbl">업데이트 예정</span></div>
+            <div class="slot"><span class="lbl">업데이트 예정</span></div>
+            <div class="slot"><span class="lbl">업데이트 예정</span></div>
           </div>
         </article>
 
@@ -908,7 +632,7 @@ window.thumbErr = function (img) {
         <article class="cat" id="cat-game">
           <div class="cat-head">
             <div class="tt">
-              <h3>게임 <span class="en">GAME</span> <span class="cnt">3편</span></h3>
+              <h3>게임 <span class="en">GAME</span></h3>
             </div>
             <div class="arrows">
               <button type="button" data-dir="-1" aria-label="게임 이전 작업물">
@@ -921,38 +645,10 @@ window.thumbErr = function (img) {
           </div>
 
           <div class="rail" data-rail aria-label="게임 작업물 목록">
-            <a class="vcard" href="https://youtu.be/w2WUscRkdXo" target="_blank" rel="noopener noreferrer">
-              <span class="vthumb" data-label="LookSam">
-                <img src="thumbs/creator-01.jpg" data-yt="w2WUscRkdXo" alt="LookSam — 로블록스 하는 MZ 삼촌 썸네일" loading="lazy" onerror="thumbErr(this)" />
-                <span class="vsrc">YouTube</span>
-              </span>
-              <span class="vmeta">
-                <span class="vtag">LookSam</span>
-                <span class="vtitle">로블록스 하는 MZ 삼촌</span>
-              </span>
-            </a>
-
-            <a class="vcard" href="https://youtu.be/c-_rJh6iTdE" target="_blank" rel="noopener noreferrer">
-              <span class="vthumb" data-label="LookSam">
-                <img src="thumbs/creator-02.jpg" data-yt="c-_rJh6iTdE" alt="LookSam — GTA 오리지널 음악 감상회 썸네일" loading="lazy" onerror="thumbErr(this)" />
-                <span class="vsrc">YouTube</span>
-              </span>
-              <span class="vmeta">
-                <span class="vtag">LookSam</span>
-                <span class="vtitle">음악력 높은 GTA의 오리지널 음악 감상회</span>
-              </span>
-            </a>
-
-            <a class="vcard" href="https://youtu.be/ZBJKoG5gri0" target="_blank" rel="noopener noreferrer">
-              <span class="vthumb" data-label="쌍튜브">
-                <img src="thumbs/creator-03.jpg" data-yt="ZBJKoG5gri0" alt="쌍튜브 — 다잉 라이트: 더 비스트 썸네일" loading="lazy" onerror="thumbErr(this)" />
-                <span class="vsrc">YouTube</span>
-              </span>
-              <span class="vmeta">
-                <span class="vtag">쌍튜브</span>
-                <span class="vtitle">좀비 게임은 절대 못참는 사람의 [다잉 라이트: 더 비스트]</span>
-              </span>
-            </a>
+            <div class="slot"><span class="lbl">업데이트 예정</span></div>
+              <div class="slot"><span class="lbl">업데이트 예정</span></div>
+              <div class="slot"><span class="lbl">업데이트 예정</span></div>
+            <div class="slot"><span class="lbl">업데이트 예정</span></div>
           </div>
         </article>
 
@@ -960,7 +656,7 @@ window.thumbErr = function (img) {
         <article class="cat" id="cat-content">
           <div class="cat-head">
             <div class="tt">
-              <h3>컨텐츠 <span class="en">CONTENTS</span> <span class="cnt">8편</span></h3>
+              <h3>컨텐츠 <span class="en">CONTENTS</span></h3>
             </div>
             <div class="arrows">
               <button type="button" data-dir="-1" aria-label="컨텐츠 이전 작업물">
@@ -973,101 +669,10 @@ window.thumbErr = function (img) {
           </div>
 
           <div class="rail" data-rail aria-label="컨텐츠 작업물 목록">
-            <a class="vcard" href="https://youtu.be/zVJlOjUtw-Y" target="_blank" rel="noopener noreferrer">
-              <span class="vthumb" data-label="주일한국대사관 · 캉캉Tube">
-                <img src="thumbs/embassy-01.jpg" data-yt="zVJlOjUtw-Y" alt="주일한국대사관 캉캉Tube — 본장의 떡볶이 편 썸네일" loading="lazy" onerror="thumbErr(this)" />
-                <span class="vsrc">YouTube</span>
-              </span>
-              <span class="vmeta">
-                <span class="vtag">주일한국대사관 캉캉Tube</span>
-                <span class="vtitle">韓国伝統手芸品作りに挑戦❕feat. 長～～～いトッポッキ</span>
-              </span>
-            </a>
-
-            <a class="vcard" href="https://youtu.be/hpnqq1GifBg" target="_blank" rel="noopener noreferrer">
-              <span class="vthumb" data-label="주일한국대사관 · 캉캉Tube">
-                <img src="thumbs/embassy-02.jpg" data-yt="hpnqq1GifBg" alt="주일한국대사관 캉캉Tube — HiKR Ground M/V 촬영 편 썸네일" loading="lazy" onerror="thumbErr(this)" />
-                <span class="vsrc">YouTube</span>
-              </span>
-              <span class="vmeta">
-                <span class="vtag">주일한국대사관 캉캉Tube</span>
-                <span class="vtitle">K-pop好きにはたまらない❣HiKR GroundでM/V風に撮影に挑戦！</span>
-              </span>
-            </a>
-
-            <a class="vcard" href="https://youtu.be/Oi8rSUNryhU" target="_blank" rel="noopener noreferrer">
-              <span class="vthumb" data-label="동갑내기영농일기">
-                <img src="thumbs/farm-01.jpg" data-yt="Oi8rSUNryhU" alt="동갑내기영농일기 — 예비소집일 편 썸네일" loading="lazy" onerror="thumbErr(this)" />
-                <span class="vsrc">YouTube</span>
-              </span>
-              <span class="vmeta">
-                <span class="vtag">동갑내기영농일기</span>
-                <span class="vtitle">초등학교 학부모가 된 영농부부🔥｜예비소집일 현실 공개🎒｜시골일상🌱</span>
-              </span>
-            </a>
-
-            <a class="vcard" href="https://youtu.be/m8vlVZruPqE" target="_blank" rel="noopener noreferrer">
-              <span class="vthumb" data-label="동갑내기영농일기">
-                <img src="thumbs/farm-02.jpg" data-yt="m8vlVZruPqE" alt="동갑내기영농일기 — 볏짚 편 썸네일" loading="lazy" onerror="thumbErr(this)" />
-                <span class="vsrc">YouTube</span>
-              </span>
-              <span class="vmeta">
-                <span class="vtag">동갑내기영농일기</span>
-                <span class="vtitle">드디어 볏짚을 구한 영농부부🔥｜그동안 왜 못 구했을까?🤨｜시골일상</span>
-              </span>
-            </a>
-          </div>
-
-          <div class="cat-head" style="margin-top:18px">
-            <div class="tt">
-              <h3 style="font-size:14.5px">수연이네 <span class="en">SHORTS · REELS</span> <span class="cnt">4편</span></h3>
-            </div>
-          </div>
-
-          <div class="rail reels" data-rail aria-label="수연이네 숏폼 릴스 목록">
-            <a class="vcard" href="https://www.instagram.com/reel/DMnGmoWh90j/" target="_blank" rel="noopener noreferrer">
-              <span class="vthumb" data-label="수연이네 릴스">
-                <img src="thumbs/reel-01.jpg" alt="수연이네 인스타그램 릴스 01 썸네일" loading="lazy" onerror="thumbErr(this)" />
-                <span class="vsrc">Instagram</span>
-              </span>
-              <span class="vmeta">
-                <span class="vtag">수연이네 · Instagram</span>
-                <span class="vtitle">릴스 01</span>
-              </span>
-            </a>
-
-            <a class="vcard" href="https://www.instagram.com/reel/DK3Eovgha0n/" target="_blank" rel="noopener noreferrer">
-              <span class="vthumb" data-label="수연이네 릴스">
-                <img src="thumbs/reel-02.jpg" alt="수연이네 인스타그램 릴스 02 썸네일" loading="lazy" onerror="thumbErr(this)" />
-                <span class="vsrc">Instagram</span>
-              </span>
-              <span class="vmeta">
-                <span class="vtag">수연이네 · Instagram</span>
-                <span class="vtitle">릴스 02</span>
-              </span>
-            </a>
-
-            <a class="vcard" href="https://www.instagram.com/reel/DLORceCBbcg/" target="_blank" rel="noopener noreferrer">
-              <span class="vthumb" data-label="수연이네 릴스">
-                <img src="thumbs/reel-03.jpg" alt="수연이네 인스타그램 릴스 03 썸네일" loading="lazy" onerror="thumbErr(this)" />
-                <span class="vsrc">Instagram</span>
-              </span>
-              <span class="vmeta">
-                <span class="vtag">수연이네 · Instagram</span>
-                <span class="vtitle">릴스 03</span>
-              </span>
-            </a>
-
-            <a class="vcard" href="https://www.instagram.com/reel/DSEAtedEulQ/" target="_blank" rel="noopener noreferrer">
-              <span class="vthumb" data-label="수연이네 릴스">
-                <img src="thumbs/reel-04.jpg" alt="수연이네 인스타그램 릴스 04 썸네일" loading="lazy" onerror="thumbErr(this)" />
-                <span class="vsrc">Instagram</span>
-              </span>
-              <span class="vmeta">
-                <span class="vtag">수연이네 · Instagram</span>
-                <span class="vtitle">릴스 04</span>
-              </span>
-            </a>
+            <div class="slot"><span class="lbl">업데이트 예정</span></div>
+              <div class="slot"><span class="lbl">업데이트 예정</span></div>
+              <div class="slot"><span class="lbl">업데이트 예정</span></div>
+            <div class="slot"><span class="lbl">업데이트 예정</span></div>
           </div>
         </article>
 
