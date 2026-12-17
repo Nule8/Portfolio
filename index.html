@@ -1301,20 +1301,18 @@ window.thumbErr = function (img) {
       }
     });
   });
-  if ('IntersectionObserver' in window) {
-    var seen = {};
-    var catIo = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        seen[en.target.id] = en.isIntersecting ? en.intersectionRatio : 0;
-      });
-      var best = null, bestV = 0;
-      Object.keys(seen).forEach(function (k) {
-        if (seen[k] > bestV) { bestV = seen[k]; best = k; }
-      });
-      if (best) setActive(best);
-    }, { rootMargin: '-72px 0px -55% 0px', threshold: [0.05, 0.2, 0.5] });
-    Array.prototype.forEach.call(document.querySelectorAll('.cat'), function (c) { catIo.observe(c); });
+  var cats = Array.prototype.slice.call(document.querySelectorAll('.cat'));
+  function syncActive() {
+    if (!cats.length) return;
+    var current = cats[0];
+    cats.forEach(function (c) {
+      if (c.getBoundingClientRect().top <= 140) current = c;
+    });
+    setActive(current.id);
   }
+  window.addEventListener('scroll', syncActive, { passive: true });
+  window.addEventListener('resize', syncActive);
+  syncActive();
 })();
 </script>
 </body>
