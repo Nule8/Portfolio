@@ -18,6 +18,6 @@ fonts/       Paperlogy 5Medium / 7Bold
 
 ## 배포
 
-GitHub Pages(`main` 브랜치 루트)로 배포됩니다. → https://nule8.github.io/
+GitHub Pages(`main` 브랜치 루트)로 배포됩니다. → https://nule8.github.io/Portfolio/
 
 빌드 과정은 없습니다. `index.html`을 수정해 커밋하면 바로 반영됩니다.
