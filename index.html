@@ -890,6 +890,7 @@
 
   /* ---------- 카테고리 바로가기 ---------- */
   var navButtons = Array.prototype.slice.call(document.querySelectorAll('.catnav button'));
+  var navLock = 0;   /* 바로가기로 이동한 직후 스크롤 계산이 표시를 덮어쓰지 않게 */
   function setActive(id) {
     navButtons.forEach(function (b) {
       b.setAttribute('aria-current', b.getAttribute('data-target') === id ? 'true' : 'false');
@@ -900,6 +901,7 @@
       var el = document.getElementById(btn.getAttribute('data-target'));
       if (!el) return;
       setActive(el.id);
+      navLock = Date.now() + 900;
       if (el.scrollIntoView) {
         try { el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }
         catch (e) { el.scrollIntoView(); }
@@ -909,6 +911,7 @@
   var cats = Array.prototype.slice.call(document.querySelectorAll('.cat'));
   function syncActive() {
     if (!cats.length) return;
+    if (Date.now() < navLock) return;
     var current = cats[0];
     cats.forEach(function (c) {
       if (c.getBoundingClientRect().top <= 140) current = c;
