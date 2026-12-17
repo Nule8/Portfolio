@@ -1,0 +1,15 @@
+/* 눌이 포트폴리오 — 표시용 서체 (Paperlogy, SIL Open Font License) */
+@font-face{
+  font-family:'Paperlogy';
+  src:url('fonts/Paperlogy-7Bold.ttf') format('truetype');
+  font-weight:700;
+  font-style:normal;
+  font-display:swap;
+}
+@font-face{
+  font-family:'Paperlogy';
+  src:url('fonts/Paperlogy-5Medium.ttf') format('truetype');
+  font-weight:500;
+  font-style:normal;
+  font-display:swap;
+}
