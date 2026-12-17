@@ -4,12 +4,12 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>눌이 · 영상편집 포트폴리오</title>
-<meta name="description" content="강유빈(눌이) — 영상편집자 · 편집감독. 주일한국대사관·걱정말아요 서울·동갑내기영농일기·수연이네와 게임 크리에이터 채널의 롱폼 편집 포트폴리오." />
+<meta name="description" content="강유빈(눌이) — 영상편집자. 영상 편집 작업 포트폴리오." />
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#0B1118" media="(prefers-color-scheme: dark)" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="눌이 (Nule) · 영상편집 포트폴리오" />
-<meta property="og:description" content="Sense &amp; Trendy — 공공·브랜드·크리에이터 채널의 롱폼 편집. 편집감독 · 촬영 · 컷·자막·사운드." />
+<meta property="og:description" content="강유빈(눌이) · 영상편집자 · 영상 편집 작업 포트폴리오." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230EA5E9'/%3E%3Cpath d='M22 44V20l20 24V20' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
 <link rel="stylesheet" href="fonts.css" />
 <script>
@@ -159,47 +159,11 @@ window.thumbErr = function (img) {
     font-weight:600;
   }
   .alias .dot{color:var(--accent);margin:0 5px}
-  .hero-mark{
-    flex:0 0 auto;
-    display:flex;
-    align-items:center;
-    gap:12px;
-    padding-top:8px;
-  }
-  .hero-mark .bar{
-    width:2px;height:42px;
-    background:linear-gradient(180deg,var(--accent),rgba(14,165,233,0));
-    border-radius:2px;
-    order:2;
-  }
-  .hero-mark .txt{
-    order:1;
-    text-align:right;
-    font-size:10.5px;
-    font-weight:700;
-    letter-spacing:.2em;
-    line-height:1.9;
-    color:var(--mute);
-  }
-  .hero-mark .txt b{display:block;color:var(--ink);font-weight:700}
-  @media (max-width:820px){
-    .hero-mark{display:none}
-  }
-
-  .hero-lead{
-    margin-top:26px;
-    max-width:660px;
-    font-size:14.5px;
-    line-height:1.85;
-    color:var(--sub);
-  }
-  .hero-lead b{color:var(--ink);font-weight:600}
-
   .chips{
     display:flex;
     flex-wrap:wrap;
     gap:8px;
-    margin-top:20px;
+    margin-top:26px;
     min-width:0;
   }
   .chip{
@@ -241,7 +205,7 @@ window.thumbErr = function (img) {
     display:flex;
     align-items:baseline;
     gap:10px;
-    margin-bottom:10px;
+    margin-bottom:20px;
   }
   .sec-head .num{
     font-size:12px;
@@ -265,15 +229,6 @@ window.thumbErr = function (img) {
     letter-spacing:0;
     margin-left:5px;
   }
-  .sec-lead{
-    max-width:640px;
-    font-size:13.5px;
-    line-height:1.8;
-    color:var(--sub);
-    margin-bottom:20px;
-  }
-  .sec-lead b{color:var(--ink);font-weight:600}
-
   /* ============ profile ============ */
   .pgrid{
     display:grid;
@@ -362,45 +317,6 @@ window.thumbErr = function (img) {
     user-select:all;
   }
   .row .copy{margin-left:auto}
-
-  .tl{list-style:none;margin:0;padding:0}
-  .tl li{
-    position:relative;
-    padding:0 0 16px 18px;
-    border-left:1px solid var(--line);
-    min-width:0;
-  }
-  .tl li:last-child{border-left-color:transparent;padding-bottom:2px}
-  .tl li::before{
-    content:"";
-    position:absolute;
-    left:-4px;top:7px;
-    width:7px;height:7px;
-    border-radius:50%;
-    background:var(--accent);
-    box-shadow:0 0 0 3px var(--accent-soft);
-  }
-  .tl .org{
-    display:flex;
-    flex-wrap:wrap;
-    align-items:baseline;
-    gap:4px 8px;
-    font-size:14.5px;
-    font-weight:700;
-    letter-spacing:-0.015em;
-  }
-  .tl .when{
-    font-size:11.5px;
-    font-weight:700;
-    color:var(--accent-ink);
-    font-variant-numeric:tabular-nums;
-  }
-  .tl .what{
-    margin-top:3px;
-    font-size:12.5px;
-    line-height:1.75;
-    color:var(--sub);
-  }
 
   /* ============ featured ============ */
   .feat-grid{
@@ -533,29 +449,6 @@ window.thumbErr = function (img) {
     letter-spacing:-0.025em;
   }
   .feat-big h3{font-size:clamp(19px,3.6vw,26px)}
-  .feat .desc{
-    margin-top:9px;
-    font-size:12.5px;
-    line-height:1.78;
-    color:var(--sub);
-  }
-  .facts{
-    display:flex;
-    flex-wrap:wrap;
-    gap:6px;
-    margin:13px 0 0;
-    padding:0;
-    list-style:none;
-  }
-  .facts li{
-    padding:3px 8px;
-    border-radius:5px;
-    background:var(--accent-soft);
-    color:var(--accent-ink);
-    font-size:11px;
-    font-weight:600;
-  }
-
   /* ============ category rows ============ */
   .catnav{
     display:flex;
@@ -611,12 +504,6 @@ window.thumbErr = function (img) {
     font-weight:700;
     color:var(--accent-ink);
     font-variant-numeric:tabular-nums;
-  }
-  .cat-head .cd{
-    margin-top:3px;
-    font-size:12.5px;
-    line-height:1.7;
-    color:var(--mute);
   }
   .arrows{display:flex;gap:6px;flex:0 0 auto}
   .arrows button{
@@ -763,12 +650,6 @@ window.thumbErr = function (img) {
   .rail.reels .vtitle{-webkit-line-clamp:1}
 
   /* ============ contact ============ */
-  .contact-lead{
-    font-size:13.5px;
-    line-height:1.8;
-    color:var(--sub);
-    margin-bottom:16px;
-  }
   .contact{border-bottom:1px solid var(--line)}
   .crow{
     display:flex;
@@ -821,27 +702,18 @@ window.thumbErr = function (img) {
 
 <div class="page">
 
-  <!-- ===== hero ===== -->
+  <!-- ===== 프로필 ===== -->
   <header class="hero">
     <div class="hero-top">
       <div class="hero-id">
         <img class="avatar" src="thumbs/avatar.jpg" alt="강유빈 프로필 이미지" width="62" height="62" onerror="this.style.display='none'" />
         <div>
-          <p class="eyebrow">VIDEO EDITOR · 편집감독</p>
+          <p class="eyebrow">영상편집자</p>
           <h1 class="name">강유빈<span class="latin">Kang Yubin</span></h1>
-          <p class="alias">활동명 눌이<span class="dot">·</span>Nule</p>
+          <p class="alias">눌이<span class="dot">·</span>Nule</p>
         </div>
       </div>
-      <div class="hero-mark" aria-hidden="true">
-        <div class="bar"></div>
-        <p class="txt">SENSE<b>TRENDY</b></p>
-      </div>
     </div>
-
-    <p class="hero-lead">
-      영상 속 작은 디테일 하나에도 분위기를 담고, <b>센스 있는 편집</b>으로 보는 이로 하여금 영상 속으로 빠져들게 합니다.
-      트렌드를 읽는 감각과 섬세한 시선, <b>“영상에 생명을 불어넣는다”</b>는 마음가짐으로 편집합니다.
-    </p>
 
     <div class="chips">
       <span class="chip">
@@ -868,12 +740,8 @@ window.thumbErr = function (img) {
     <section class="sec" id="profile">
       <div class="sec-head">
         <span class="num">01</span>
-        <h2>기본 사항<span class="ko">Profile · Skills · Experience</span></h2>
+        <h2>기본 사항<span class="ko">Profile · Skills</span></h2>
       </div>
-      <p class="sec-lead">
-        공공기관·브랜드·크리에이터 채널에서 <b>컷·자막·사운드</b>를 아우르는 롱폼 편집을 해 왔습니다.
-        촬영 현장을 직접 겪어 본 경험으로 원본의 흐름을 읽고, 편집감독으로 프로젝트 전체를 마무리합니다.
-      </p>
 
       <div class="pgrid">
         <div>
@@ -890,61 +758,19 @@ window.thumbErr = function (img) {
               <span class="bar"><i data-level="80"></i></span>
             </div>
           </div>
-          <p class="pill">JLPT 일본어 자격증 보유</p>
+        </div>
 
-          <p class="sub" style="margin-top:24px">INFO</p>
+        <div>
+          <p class="sub">INFO</p>
           <div class="rows">
-            <div class="row">
-              <span class="k">이름</span>
-              <span class="v">강유빈 (눌이 · Nule)</span>
-            </div>
             <div class="row">
               <span class="k">지역</span>
               <span class="v">SEOUL, SOUTH KOREA</span>
             </div>
-            <div class="row">
-              <span class="k">MAIL</span>
-              <span class="v">tivmfks13@naver.com</span>
-              <button class="copy" type="button" data-copy="tivmfks13@naver.com" aria-label="이메일 주소 복사"><span class="lbl">복사</span></button>
-            </div>
-            <div class="row">
-              <span class="k">TEL</span>
-              <span class="v">010-6509-4628</span>
-              <button class="copy" type="button" data-copy="010-6509-4628" aria-label="전화번호 복사"><span class="lbl">복사</span></button>
-            </div>
           </div>
-        </div>
 
-        <div>
-          <p class="sub">EXPERIENCE</p>
-          <ul class="tl">
-            <li>
-              <span class="org">주일한국대사관 <span class="when">2024.08 – 2024.12</span></span>
-              <p class="what">
-                <b>편집자 · 편집감독.</b> 총 10편 제작 진행, 서브 촬영 참여, 편집감독으로 프로젝트 담당 및 진행.
-                컷·자막·BGM·효과음 전반을 총괄해 완성도를 관리했습니다.
-              </p>
-            </li>
-            <li>
-              <span class="org">걱정말아요 서울 <span class="when">2021 – 2024</span></span>
-              <p class="what">
-                <b>편집자.</b> 컷, 자막, 효과음 등 편집 전반을 담당하며 결과물을 완성했습니다.
-              </p>
-            </li>
-            <li>
-              <span class="org">동갑내기영농일기</span>
-              <p class="what">
-                <b>편집자.</b> 컷·자막·BGM·효과음 등 편집 전반을 총괄하며 영상의 흐름과 리듬, 몰입도를 고려한 연출을 설계했습니다.
-                의뢰자와의 지속적인 소통으로 완성도를 높였습니다.
-              </p>
-            </li>
-            <li>
-              <span class="org">수연이네</span>
-              <p class="what">
-                <b>틱톡 채널 관리 · 광고 · 일상 릴스 촬영 및 편집 담당.</b> 채널 운영과 콘텐츠 기획부터 촬영·편집까지 맡았습니다.
-              </p>
-            </li>
-          </ul>
+          <p class="sub" style="margin-top:24px">LANGUAGE</p>
+          <p class="pill">JLPT 일본어 자격증 보유</p>
         </div>
       </div>
     </section>
@@ -955,9 +781,6 @@ window.thumbErr = function (img) {
         <span class="num">02</span>
         <h2>대표 작업물<span class="ko">Featured Work</span></h2>
       </div>
-      <p class="sec-lead">
-        프로젝트 전체를 맡아 편집한 대표 작업입니다. 카드를 누르면 <b>유튜브에서 바로 재생</b>됩니다.
-      </p>
 
       <div class="feat-grid">
 
@@ -970,16 +793,7 @@ window.thumbErr = function (img) {
           </div>
           <div class="feat-body">
             <span class="kicker">주일한국대사관 · 캉캉Tube (カンカンTube)</span>
-            <h3>총 10편 프로젝트, 편집감독으로 참여</h3>
-            <p class="desc">
-              총 10편의 콘텐츠 제작을 주도하며 프로젝트 전반의 완성도와 일관성을 관리했습니다.
-              서브 촬영으로 현장 흐름을 파악해 편집에 반영했고, 편집 감독으로서 컷·자막·BGM·효과음 등 전반적인 편집을 총괄해 결과물을 완성했습니다.
-            </p>
-            <ul class="facts">
-              <li>10편 제작</li>
-              <li>서브 촬영 참여</li>
-              <li>편집 감독</li>
-            </ul>
+            <h3>롱폼 편집 10편</h3>
           </div>
         </a>
 
@@ -992,14 +806,7 @@ window.thumbErr = function (img) {
           </div>
           <div class="feat-body">
             <span class="kicker">걱정말아요 서울 (2021 – 2024)</span>
-            <h3>서울시 토크 콘텐츠, 편집 전반 담당</h3>
-            <p class="desc">
-              스튜디오에 게스트를 모시고 이야기를 나누는 롱폼. 컷, 자막, 효과음 등 편집 전반을 담당하며 결과물을 완성했습니다.
-            </p>
-            <ul class="facts">
-              <li>2021 – 2024</li>
-              <li>토크 롱폼</li>
-            </ul>
+            <h3>토크 롱폼 편집</h3>
           </div>
         </a>
 
@@ -1012,14 +819,7 @@ window.thumbErr = function (img) {
           </div>
           <div class="feat-body">
             <span class="kicker">동갑내기영농일기</span>
-            <h3>시골일상 브이로그, 편집 전반 총괄</h3>
-            <p class="desc">
-              컷·자막·BGM·효과음을 포함한 편집 전반을 총괄하며, 영상의 흐름과 리듬, 몰입도를 고려한 자연스러운 연출을 설계했습니다.
-            </p>
-            <ul class="facts">
-              <li>컷 · 자막 · BGM</li>
-              <li>일상 브이로그</li>
-            </ul>
+            <h3>일상 브이로그 편집</h3>
           </div>
         </a>
 
@@ -1032,10 +832,6 @@ window.thumbErr = function (img) {
         <span class="num">03</span>
         <h2>이외 작업물<span class="ko">More Work</span></h2>
       </div>
-      <p class="sec-lead">
-        카테고리별로 옮겨 둔 <b>15편</b>의 작업물입니다. <b>마우스로 끌거나 스와이프</b>, 또는 좌우 화살표로 넘겨 보세요.
-        카드를 누르면 영상이 열립니다.
-      </p>
 
       <div class="catnav" aria-label="작업물 카테고리">
         <button type="button" data-target="cat-talk" aria-current="true">저챗</button>
@@ -1050,7 +846,6 @@ window.thumbErr = function (img) {
           <div class="cat-head">
             <div class="tt">
               <h3>저챗 <span class="en">TALK</span> <span class="cnt">4편</span></h3>
-              <p class="cd">게스트와 마주 앉아 이야기를 나누는 토크·인터뷰 롱폼. 컷·자막·효과음 편집 전반을 담당했습니다.</p>
             </div>
             <div class="arrows">
               <button type="button" data-dir="-1" aria-label="저챗 이전 작업물">
@@ -1114,7 +909,6 @@ window.thumbErr = function (img) {
           <div class="cat-head">
             <div class="tt">
               <h3>게임 <span class="en">GAME</span> <span class="cnt">3편</span></h3>
-              <p class="cd">게임 크리에이터 채널의 플레이·리뷰 롱폼 편집. 웃음 타이밍과 장면 전환을 살려 편집했습니다.</p>
             </div>
             <div class="arrows">
               <button type="button" data-dir="-1" aria-label="게임 이전 작업물">
@@ -1167,7 +961,6 @@ window.thumbErr = function (img) {
           <div class="cat-head">
             <div class="tt">
               <h3>컨텐츠 <span class="en">CONTENTS</span> <span class="cnt">8편</span></h3>
-              <p class="cd">공공기관·브랜드·일상 채널의 기획 콘텐츠 롱폼과 숏폼(릴스). 기획 의도에 맞춰 흐름을 잡고 편집했습니다.</p>
             </div>
             <div class="arrows">
               <button type="button" data-dir="-1" aria-label="컨텐츠 이전 작업물">
@@ -1228,7 +1021,6 @@ window.thumbErr = function (img) {
           <div class="cat-head" style="margin-top:18px">
             <div class="tt">
               <h3 style="font-size:14.5px">수연이네 <span class="en">SHORTS · REELS</span> <span class="cnt">4편</span></h3>
-              <p class="cd">틱톡 채널 관리와 함께 기획·촬영·편집을 맡았던 일상 숏폼(인스타그램 릴스).</p>
             </div>
           </div>
 
@@ -1288,9 +1080,6 @@ window.thumbErr = function (img) {
         <span class="num">04</span>
         <h2>연락처<span class="ko">Contact</span></h2>
       </div>
-      <p class="contact-lead">
-        롱폼 · 숏폼 편집 문의는 메일이나 디스코드로 주세요. 작업 일정과 원본 길이를 함께 알려 주시면 바로 답변드립니다.
-      </p>
 
       <div class="contact">
         <div class="crow">
@@ -1320,7 +1109,7 @@ window.thumbErr = function (img) {
 
   <footer class="foot">
     <span>© 2026 강유빈 (눌이 · Nule)</span>
-    <span>영상편집 · 편집감독 · Sense &amp; Trendy</span>
+    <span>영상편집자</span>
   </footer>
 
 </div>
