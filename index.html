@@ -112,12 +112,13 @@ window.thumbErr = function (img) {
   .arc{
     position:absolute;
     display:block;
-    border:1.5px solid var(--arc);
-    border-radius:50%;
+    width:240px;
+    height:240px;
+    color:var(--arc);
     pointer-events:none;
   }
-  .arc-a{width:400px;height:400px;left:-200px;top:-200px}
-  .arc-b{width:400px;height:400px;right:-200px;bottom:-200px}
+  .arc-a{left:-1px;top:-1px}
+  .arc-b{right:-1px;bottom:-1px;transform:rotate(180deg)}
   .spark{position:absolute;color:var(--sky);pointer-events:none}
   .spark--soft{color:var(--arc)}
   .spark-a1{left:8%;top:34px}
@@ -431,8 +432,7 @@ window.thumbErr = function (img) {
     .eyebrow{margin-top:20px;gap:12px;font-size:11px;letter-spacing:.2em}
     .eyebrow::before,.eyebrow::after{width:38px}
     .spark-a2,.spark-b2{display:none}
-    .arc-a{width:300px;height:300px;left:-150px;top:-150px}
-    .arc-b{width:300px;height:300px;right:-150px;bottom:-150px}
+    .arc{width:170px;height:170px}
     .sec{margin-top:40px}
     .kv{padding:11px 18px;gap:10px}
     .kv .k,.kv .v{font-size:13px}
@@ -446,8 +446,8 @@ window.thumbErr = function (img) {
   <!-- ===== 머리 ===== -->
   <header class="hero">
     <div class="hero-inner">
-      <span class="arc arc-a" aria-hidden="true"></span>
-      <span class="arc arc-b" aria-hidden="true"></span>
+      <svg class="arc arc-a" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><path d="M240 0A240 240 0 0 1 0 240" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+      <svg class="arc arc-b" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><path d="M240 0A240 240 0 0 1 0 240" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
       <svg class="spark spark-a1" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polygon points="12,0 15.4,8.6 24,12 15.4,15.4 12,24 8.6,15.4 0,12 8.6,8.6" fill="currentColor"/></svg>
       <svg class="spark spark--soft spark-a2" width="9" height="9" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polygon points="12,0 15.4,8.6 24,12 15.4,15.4 12,24 8.6,15.4 0,12 8.6,8.6" fill="currentColor"/></svg>
       <svg class="spark spark-b1" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polygon points="12,0 15.4,8.6 24,12 15.4,15.4 12,24 8.6,15.4 0,12 8.6,8.6" fill="currentColor"/></svg>
