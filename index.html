@@ -4,14 +4,29 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>눌이 · 영상편집 포트폴리오</title>
-<meta name="description" content="눌이(Nuli) — 유튜브 롱폼 영상편집자. 버튜버 · 저챗 · 종합게임 롱폼 편집 포트폴리오." />
+<meta name="description" content="강유빈(눌이) — 영상편집자 · 편집감독. 주일한국대사관·걱정말아요 서울·동갑내기영농일기·수연이네와 게임 크리에이터 채널의 롱폼 편집 포트폴리오." />
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#0B1118" media="(prefers-color-scheme: dark)" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="눌이 (Nuli) · 유튜브 롱폼 영상편집" />
-<meta property="og:description" content="버튜버 · 저챗 · 종합게임 롱폼 영상편집 포트폴리오." />
+<meta property="og:title" content="눌이 (Nule) · 영상편집 포트폴리오" />
+<meta property="og:description" content="Sense &amp; Trendy — 공공·브랜드·크리에이터 채널의 롱폼 편집. 편집감독 · 촬영 · 컷·자막·사운드." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230EA5E9'/%3E%3Cpath d='M22 44V20l20 24V20' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
 <link rel="stylesheet" href="fonts.css" />
+<script>
+/* 썸네일이 뜨지 않을 때: 유튜브 썸네일 → 그라데이션 카드 (미니앱은 외부 네트워크가 막혀 있어 마지막 단계로 바로 간다) */
+window.thumbErr = function (img) {
+  var step = +(img.getAttribute('data-step') || 0);
+  if (step === 0 && img.getAttribute('data-yt')) {
+    img.setAttribute('data-step', '1');
+    img.src = 'https://i.ytimg.com/vi/' + img.getAttribute('data-yt') + '/hqdefault.jpg';
+    return;
+  }
+  img.setAttribute('data-step', '2');
+  img.style.display = 'none';
+  var box = img.parentNode;
+  if (box) box.classList.add('noimg');
+};
+</script>
 <style>
   /* ============ tokens ============ */
   :root{
@@ -25,8 +40,8 @@
     --accent:#0EA5E9;
     --accent-ink:#0284C7;
     --accent-soft:#E0F2FE;
+    --accent-edge:#BAE6FD;
     --ok:#0F766E;
-    --frame-icon:#CBD5E1;
     --display:'Paperlogy','Pretendard',sans-serif;
     --body:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
   }
@@ -42,13 +57,14 @@
       --accent:#38BDF8;
       --accent-ink:#7DD3FC;
       --accent-soft:rgba(56,189,248,.13);
+      --accent-edge:#1E4B66;
       --ok:#2DD4BF;
-      --frame-icon:#2E4255;
     }
   }
 
   *,*::before,*::after{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
+  img{-webkit-user-drag:none}
   @media (prefers-reduced-motion: reduce){ *{transition:none!important;animation:none!important} }
 
   body{
@@ -63,77 +79,15 @@
     overflow-x:hidden;
     -webkit-font-smoothing:antialiased;
   }
-  h1,h2,h3,p,dl,dd{margin:0}
+  h1,h2,h3,h4,p,dl,dd,figure{margin:0}
   button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
-  button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+  a{color:inherit}
+  button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
 
   .page{
-    max-width:760px;
+    max-width:1080px;
     margin:0 auto;
-    padding:56px 24px calc(52px + env(safe-area-inset-bottom));
-  }
-  @media (max-width:600px){
-    .page{padding:36px 20px calc(40px + env(safe-area-inset-bottom))}
-  }
-
-  /* ============ header (profile) ============ */
-  .head::before{
-    content:"";
-    display:block;
-    width:32px;height:3px;border-radius:2px;
-    background:var(--accent);
-    margin-bottom:22px;
-  }
-  .name{
-    font-family:var(--display);
-    font-weight:700;
-    font-size:clamp(32px,7vw,42px);
-    line-height:1.2;
-    letter-spacing:-0.04em;
-  }
-  .name .latin{
-    font-family:var(--body);
-    font-weight:500;
-    font-size:16px;
-    letter-spacing:0;
-    color:var(--mute);
-    margin-left:8px;
-  }
-  .role{
-    margin-top:10px;
-    font-size:17px;
-    font-weight:600;
-    letter-spacing:-0.02em;
-  }
-  .tagline{
-    margin-top:4px;
-    font-size:14.5px;
-    color:var(--sub);
-  }
-  .head-contact{
-    display:flex;
-    flex-wrap:wrap;
-    align-items:center;
-    gap:6px 22px;
-    margin-top:20px;
-    font-size:13px;
-    min-width:0;
-  }
-  .hc{
-    display:inline-flex;
-    align-items:center;
-    gap:6px;
-    min-width:0;
-    max-width:100%;
-  }
-  .hc .k{color:var(--mute);flex:0 0 auto}
-  .hc .v{
-    color:var(--ink);
-    font-weight:600;
-    min-width:0;
-    overflow-wrap:anywhere;
-    -webkit-user-select:all;
-    user-select:all;
+    padding:0 24px calc(48px + env(safe-area-inset-bottom));
   }
 
   /* ============ copy button ============ */
@@ -158,18 +112,136 @@
   .copy:active{background:var(--accent-soft)}
   .copy.done{color:var(--ok);border-color:var(--ok)}
 
+  /* ============ hero ============ */
+  .hero{padding:60px 0 0}
+  .hero-top{
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:20px;
+    min-width:0;
+  }
+  .hero-id{display:flex;align-items:center;gap:15px;min-width:0}
+  .avatar{
+    flex:0 0 auto;
+    width:62px;height:62px;
+    border-radius:50%;
+    border:1px solid var(--line);
+    background:var(--soft);
+    object-fit:cover;
+  }
+  .eyebrow{
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.16em;
+    color:var(--accent-ink);
+  }
+  .name{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:clamp(29px,6.4vw,42px);
+    line-height:1.16;
+    letter-spacing:-0.04em;
+    margin-top:3px;
+  }
+  .name .latin{
+    font-family:var(--body);
+    font-weight:500;
+    font-size:14px;
+    letter-spacing:0;
+    color:var(--mute);
+    margin-left:8px;
+  }
+  .alias{
+    margin-top:3px;
+    font-size:13px;
+    color:var(--sub);
+    font-weight:600;
+  }
+  .alias .dot{color:var(--accent);margin:0 5px}
+  .hero-mark{
+    flex:0 0 auto;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding-top:8px;
+  }
+  .hero-mark .bar{
+    width:2px;height:42px;
+    background:linear-gradient(180deg,var(--accent),rgba(14,165,233,0));
+    border-radius:2px;
+    order:2;
+  }
+  .hero-mark .txt{
+    order:1;
+    text-align:right;
+    font-size:10.5px;
+    font-weight:700;
+    letter-spacing:.2em;
+    line-height:1.9;
+    color:var(--mute);
+  }
+  .hero-mark .txt b{display:block;color:var(--ink);font-weight:700}
+  @media (max-width:820px){
+    .hero-mark{display:none}
+  }
+
+  .hero-lead{
+    margin-top:26px;
+    max-width:660px;
+    font-size:14.5px;
+    line-height:1.85;
+    color:var(--sub);
+  }
+  .hero-lead b{color:var(--ink);font-weight:600}
+
+  .chips{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:20px;
+    min-width:0;
+  }
+  .chip{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    max-width:100%;
+    min-width:0;
+    padding:6px 9px 6px 11px;
+    border:1px solid var(--line);
+    border-radius:999px;
+    background:var(--soft);
+    font-size:12.5px;
+    line-height:1.5;
+  }
+  .chip .k{color:var(--mute);font-weight:600;flex:0 0 auto}
+  .chip .v{
+    font-weight:600;
+    min-width:0;
+    overflow-wrap:anywhere;
+    -webkit-user-select:all;
+    user-select:all;
+  }
+  .chip .copy{border-radius:999px;padding:1px 7px}
+  @media (max-width:600px){
+    .chips{gap:6px}
+    .chip{font-size:12px;padding:5px 8px 5px 10px;gap:6px}
+    .chip .copy{font-size:10.5px;padding:1px 6px}
+  }
+
   /* ============ sections ============ */
   .sec{
-    margin-top:46px;
+    margin-top:54px;
     padding-top:34px;
     border-top:1px solid var(--line);
-    scroll-margin-top:20px;
+    scroll-margin-top:16px;
   }
   .sec-head{
     display:flex;
     align-items:baseline;
     gap:10px;
-    margin-bottom:20px;
+    margin-bottom:10px;
   }
   .sec-head .num{
     font-size:12px;
@@ -181,119 +253,523 @@
   .sec-head h2{
     font-family:var(--display);
     font-weight:700;
-    font-size:20px;
+    font-size:clamp(19px,4.2vw,23px);
     line-height:1.3;
-    letter-spacing:-0.02em;
+    letter-spacing:-0.025em;
   }
   .sec-head .ko{
     font-family:var(--body);
     font-weight:500;
-    font-size:13px;
+    font-size:12.5px;
     color:var(--mute);
     letter-spacing:0;
-    margin-left:4px;
+    margin-left:5px;
+  }
+  .sec-lead{
+    max-width:640px;
+    font-size:13.5px;
+    line-height:1.8;
+    color:var(--sub);
+    margin-bottom:20px;
+  }
+  .sec-lead b{color:var(--ink);font-weight:600}
+
+  /* ============ profile ============ */
+  .pgrid{
+    display:grid;
+    grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);
+    gap:26px 44px;
+  }
+  @media (max-width:800px){
+    .pgrid{grid-template-columns:minmax(0,1fr);gap:24px}
+  }
+  .sub{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.15em;
+    color:var(--mute);
+    margin-bottom:10px;
+  }
+  .sub::after{
+    content:"";
+    flex:1 1 auto;
+    height:1px;
+    background:var(--line);
   }
 
-  /* ============ work ============ */
-  .works{
+  .skills{margin-bottom:24px}
+  .skill{
     display:grid;
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:16px;
-  }
-  @media (max-width:600px){
-    .works{grid-template-columns:1fr;gap:12px}
-  }
-  .work{
+    grid-template-columns:minmax(0,1fr) auto;
+    gap:5px 10px;
+    align-items:baseline;
+    margin-bottom:12px;
     min-width:0;
-    background:var(--card);
-    border:1px solid var(--line);
-    border-radius:10px;
+  }
+  .skill .nm{font-size:13.5px;font-weight:600}
+  .skill .lv{
+    font-size:11.5px;
+    font-weight:700;
+    color:var(--accent-ink);
+    font-variant-numeric:tabular-nums;
+  }
+  .bar{
+    grid-column:1 / -1;
+    height:5px;
+    border-radius:99px;
+    background:var(--accent-soft);
     overflow:hidden;
   }
-  .frame{
+  .bar i{
+    display:block;
+    width:0;
+    height:100%;
+    border-radius:99px;
+    background:linear-gradient(90deg,var(--accent),#7DD3FC);
+    transition:width .9s cubic-bezier(.2,.75,.2,1);
+  }
+  .pill{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    padding:5px 10px;
+    border-radius:6px;
+    background:var(--accent-soft);
+    color:var(--accent-ink);
+    font-size:12px;
+    font-weight:600;
+  }
+
+  .rows{border-bottom:1px solid var(--line)}
+  .row{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:10px 0;
+    border-top:1px solid var(--line);
+    min-width:0;
+  }
+  .row .k{flex:0 0 58px;font-size:12.5px;font-weight:600;color:var(--mute)}
+  .row .v{
+    min-width:0;
+    font-size:13.5px;
+    font-weight:600;
+    overflow-wrap:anywhere;
+    -webkit-user-select:all;
+    user-select:all;
+  }
+  .row .copy{margin-left:auto}
+
+  .tl{list-style:none;margin:0;padding:0}
+  .tl li{
     position:relative;
+    padding:0 0 16px 18px;
+    border-left:1px solid var(--line);
+    min-width:0;
+  }
+  .tl li:last-child{border-left-color:transparent;padding-bottom:2px}
+  .tl li::before{
+    content:"";
+    position:absolute;
+    left:-4px;top:7px;
+    width:7px;height:7px;
+    border-radius:50%;
+    background:var(--accent);
+    box-shadow:0 0 0 3px var(--accent-soft);
+  }
+  .tl .org{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:baseline;
+    gap:4px 8px;
+    font-size:14.5px;
+    font-weight:700;
+    letter-spacing:-0.015em;
+  }
+  .tl .when{
+    font-size:11.5px;
+    font-weight:700;
+    color:var(--accent-ink);
+    font-variant-numeric:tabular-nums;
+  }
+  .tl .what{
+    margin-top:3px;
+    font-size:12.5px;
+    line-height:1.75;
+    color:var(--sub);
+  }
+
+  /* ============ featured ============ */
+  .feat-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:18px;
+  }
+  @media (max-width:800px){
+    .feat-grid{grid-template-columns:minmax(0,1fr);gap:14px}
+  }
+  .feat{
+    display:block;
+    min-width:0;
+    text-decoration:none;
+    color:inherit;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    overflow:hidden;
+    transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;
+  }
+  .feat:hover{
+    transform:translateY(-2px);
+    border-color:var(--accent-edge);
+    box-shadow:0 18px 40px -30px rgba(2,132,199,.8);
+  }
+  .feat-big{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr)}
+  @media (max-width:800px){
+    .feat-big{grid-template-columns:minmax(0,1fr)}
+  }
+
+  .thumb{
+    position:relative;
+    display:block;
     aspect-ratio:16/9;
     background:var(--soft);
-    border-bottom:1px solid var(--line);
-    display:grid;
-    place-items:center;
+    overflow:hidden;
   }
-  .frame::before{
+  .feat-big .thumb{aspect-ratio:auto;min-height:280px}
+  @media (max-width:800px){
+    .feat-big .thumb{aspect-ratio:16/9;min-height:0}
+  }
+  .thumb img{
+    position:absolute;
+    inset:0;
+    display:block;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:transform .55s ease;
+  }
+  .feat:hover .thumb img{transform:scale(1.035)}
+  .thumb .scrim{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(180deg,rgba(6,20,32,.02) 45%,rgba(6,20,32,.5));
+    pointer-events:none;
+  }
+  .badge{
+    position:absolute;
+    top:12px;left:12px;
+    padding:3px 8px;
+    border-radius:5px;
+    background:rgba(255,255,255,.92);
+    color:#0B1118;
+    font-size:10.5px;
+    font-weight:700;
+    letter-spacing:.1em;
+    font-variant-numeric:tabular-nums;
+  }
+  .play{
+    position:absolute;
+    left:12px;bottom:12px;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:6px 13px 6px 11px;
+    border-radius:999px;
+    background:rgba(255,255,255,.94);
+    color:#0B1118;
+    font-size:11.5px;
+    font-weight:700;
+  }
+  .play::before{
     content:"";
     width:0;height:0;
     border-style:solid;
-    border-width:7px 0 7px 12px;
-    border-color:transparent transparent transparent var(--frame-icon);
-    margin-left:4px;
+    border-width:5px 0 5px 8px;
+    border-color:transparent transparent transparent currentColor;
   }
-  .soon{
+  .thumb.noimg{
+    background:linear-gradient(135deg,#0284C7,#0EA5E9 45%,#7DD3FC 100%);
+  }
+  .thumb.noimg::before{
+    content:attr(data-label);
     position:absolute;
-    top:10px;left:10px;
-    padding:2px 7px;
-    background:var(--card);
-    border:1px solid var(--line);
-    border-radius:4px;
-    font-size:11px;
-    font-weight:600;
-    line-height:1.6;
-    color:var(--sub);
+    inset:0;
+    display:grid;
+    place-items:center;
+    padding:0 16px;
+    text-align:center;
+    color:#fff;
+    font-size:12.5px;
+    font-weight:700;
+    letter-spacing:.06em;
+    text-shadow:0 1px 3px rgba(0,0,0,.28);
   }
-  .work-body{padding:12px 14px 14px}
-  .tag{
-    display:block;
+  .thumb.noimg .badge,.thumb.noimg .scrim{display:none}
+
+  .feat-body{
+    padding:15px 18px 18px;
+    min-width:0;
+  }
+  .feat-big .feat-body{padding:22px 24px 24px}
+  @media (max-width:800px){
+    .feat-big .feat-body{padding:15px 18px 18px}
+  }
+  .kicker{
     font-size:11.5px;
-    font-weight:600;
-    letter-spacing:.01em;
+    font-weight:700;
+    letter-spacing:.06em;
     color:var(--accent-ink);
   }
-  .work h3{
-    margin-top:4px;
+  .feat h3{
+    margin-top:6px;
     font-family:var(--display);
     font-weight:700;
-    font-size:15.5px;
-    line-height:1.4;
-    letter-spacing:-0.02em;
-    color:var(--ink);
+    font-size:clamp(16.5px,3.2vw,20px);
+    line-height:1.36;
+    letter-spacing:-0.025em;
+  }
+  .feat-big h3{font-size:clamp(19px,3.6vw,26px)}
+  .feat .desc{
+    margin-top:9px;
+    font-size:12.5px;
+    line-height:1.78;
+    color:var(--sub);
+  }
+  .facts{
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+    margin:13px 0 0;
+    padding:0;
+    list-style:none;
+  }
+  .facts li{
+    padding:3px 8px;
+    border-radius:5px;
+    background:var(--accent-soft);
+    color:var(--accent-ink);
+    font-size:11px;
+    font-weight:600;
   }
 
-  /* ============ about & skills ============ */
-  .lead{
-    font-size:14.5px;
+  /* ============ category rows ============ */
+  .catnav{
+    display:flex;
+    flex-wrap:wrap;
+    gap:7px;
+    margin-bottom:20px;
+  }
+  .catnav button{
+    padding:7px 14px;
+    border:1px solid var(--line);
+    border-radius:999px;
+    font-size:12.5px;
+    font-weight:600;
+    color:var(--sub);
+    transition:background-color .15s ease,color .15s ease,border-color .15s ease;
+  }
+  .catnav button:hover{border-color:var(--accent-edge);color:var(--accent-ink)}
+  .catnav button[aria-current="true"]{
+    background:var(--ink);
+    border-color:var(--ink);
+    color:var(--bg);
+  }
+
+  .cat{margin-top:26px;scroll-margin-top:16px}
+  .cat:first-of-type{margin-top:0}
+  .cat-head{
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-between;
+    gap:12px;
+    margin-bottom:11px;
+  }
+  .cat-head .tt{min-width:0}
+  .cat-head h3{
+    display:flex;
+    align-items:baseline;
+    gap:7px;
+    font-family:var(--display);
+    font-weight:700;
+    font-size:16.5px;
+    letter-spacing:-0.02em;
+    line-height:1.35;
+  }
+  .cat-head h3 .en{
+    font-family:var(--body);
+    font-size:10.5px;
+    font-weight:700;
+    letter-spacing:.14em;
+    color:var(--mute);
+  }
+  .cat-head .cnt{
+    font-size:11.5px;
+    font-weight:700;
+    color:var(--accent-ink);
+    font-variant-numeric:tabular-nums;
+  }
+  .cat-head .cd{
+    margin-top:3px;
+    font-size:12.5px;
+    line-height:1.7;
+    color:var(--mute);
+  }
+  .arrows{display:flex;gap:6px;flex:0 0 auto}
+  .arrows button{
+    width:32px;height:32px;
+    display:grid;
+    place-items:center;
+    border:1px solid var(--line);
+    border-radius:50%;
+    background:var(--card);
+    color:var(--sub);
+    transition:border-color .15s ease,color .15s ease,opacity .15s ease;
+  }
+  .arrows button:hover:not(:disabled){border-color:var(--accent);color:var(--accent-ink)}
+  .arrows button:disabled{opacity:.32;cursor:default}
+  .arrows svg{display:block}
+
+  .rail-wrap{position:relative;min-width:0}
+  .rail{
+    display:flex;
+    gap:14px;
+    min-width:0;
+    overflow-x:auto;
+    overflow-y:hidden;
+    padding:2px 2px 10px;
+    scroll-padding-left:2px;
+    scrollbar-width:thin;
+    scrollbar-color:var(--accent-edge) transparent;
+    -webkit-overflow-scrolling:touch;
+    cursor:grab;
+    overscroll-behavior-x:contain;
+  }
+  /* 카드 단위 스냅은 터치 기기에서만 (마우스 드래그는 끝까지 자유롭게) */
+  @media (hover:none){ .rail{scroll-snap-type:x proximity} }
+  .rail::-webkit-scrollbar{height:5px}
+  .rail::-webkit-scrollbar-track{background:transparent}
+  .rail::-webkit-scrollbar-thumb{background:var(--accent-edge);border-radius:99px}
+  .rail.dragging{cursor:grabbing;scroll-behavior:auto;scroll-snap-type:none}
+  .rail.dragging *{-webkit-user-select:none;user-select:none}
+  @media (max-width:640px){
+    .rail{
+      margin-inline:-24px;
+      padding-inline:24px;
+      scroll-padding-left:24px;
+    }
+  }
+
+  .vcard{
+    flex:0 0 auto;
+    width:clamp(232px,66vw,300px);
+    min-width:0;
+    scroll-snap-align:start;
+    text-decoration:none;
+    color:inherit;
+  }
+  .vthumb{
+    position:relative;
+    display:block;
+    aspect-ratio:16/9;
+    border:1px solid var(--line);
+    border-radius:11px;
+    overflow:hidden;
+    background:var(--soft);
+    transition:border-color .2s ease,transform .25s ease,box-shadow .25s ease;
+  }
+  .vcard:hover .vthumb{
+    border-color:var(--accent-edge);
+    transform:translateY(-2px);
+    box-shadow:0 14px 30px -26px rgba(2,132,199,.9);
+  }
+  .vthumb img{
+    position:absolute;
+    inset:0;
+    display:block;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:transform .45s ease;
+  }
+  .vcard:hover .vthumb img{transform:scale(1.04)}
+  .vsrc{
+    position:absolute;
+    right:7px;bottom:7px;
+    display:inline-flex;
+    align-items:center;
+    gap:4px;
+    padding:2px 7px;
+    border-radius:4px;
+    background:rgba(11,17,24,.72);
+    color:#fff;
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:.04em;
+  }
+  .vsrc::before{
+    content:"";
+    width:0;height:0;
+    border-style:solid;
+    border-width:3.5px 0 3.5px 6px;
+    border-color:transparent transparent transparent #fff;
+  }
+  .vthumb.noimg{background:linear-gradient(135deg,#0284C7,#0EA5E9 50%,#7DD3FC 100%)}
+  .vthumb.noimg::before{
+    content:attr(data-label);
+    position:absolute;
+    inset:0;
+    display:grid;
+    place-items:center;
+    padding:0 12px;
+    text-align:center;
+    color:#fff;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.05em;
+    text-shadow:0 1px 3px rgba(0,0,0,.25);
+  }
+  .vthumb.noimg .vsrc{display:none}
+
+  .vmeta{display:block;padding:9px 2px 0;min-width:0}
+  .vtag{
+    display:block;
+    font-size:10.5px;
+    font-weight:700;
+    letter-spacing:.05em;
+    color:var(--accent-ink);
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .vtitle{
+    display:-webkit-box;
+    -webkit-line-clamp:2;
+    -webkit-box-orient:vertical;
+    overflow:hidden;
+    margin-top:3px;
+    font-size:12.8px;
+    font-weight:600;
+    line-height:1.5;
+    letter-spacing:-0.015em;
+  }
+
+  /* reels (9:16) */
+  .rail.reels .vcard{width:clamp(148px,40vw,178px)}
+  .rail.reels .vthumb{aspect-ratio:9/16}
+  .rail.reels .vtitle{-webkit-line-clamp:1}
+
+  /* ============ contact ============ */
+  .contact-lead{
+    font-size:13.5px;
     line-height:1.8;
     color:var(--sub);
     margin-bottom:16px;
   }
-  .lead b{color:var(--ink);font-weight:600}
-  .skills{
-    border-bottom:1px solid var(--line);
-  }
-  .skill{
-    display:grid;
-    grid-template-columns:112px minmax(0,1fr);
-    gap:14px;
-    padding:11px 0;
-    border-top:1px solid var(--line);
-  }
-  .skill dt{
-    font-size:13px;
-    font-weight:600;
-    color:var(--mute);
-    line-height:1.7;
-  }
-  .skill dd{
-    font-size:14.5px;
-    color:var(--ink);
-    line-height:1.7;
-    min-width:0;
-  }
-  @media (max-width:600px){
-    .skill{grid-template-columns:84px minmax(0,1fr);gap:10px}
-  }
-
-  /* ============ contact ============ */
-  .contact{
-    border-bottom:1px solid var(--line);
-  }
+  .contact{border-bottom:1px solid var(--line)}
   .crow{
     display:flex;
     align-items:center;
@@ -302,17 +778,11 @@
     border-top:1px solid var(--line);
     min-width:0;
   }
-  .crow .k{
-    flex:0 0 54px;
-    font-size:13px;
-    font-weight:600;
-    color:var(--mute);
-  }
+  .crow .k{flex:0 0 58px;font-size:12.5px;font-weight:600;color:var(--mute)}
   .crow .v{
     min-width:0;
-    font-size:14.5px;
+    font-size:14px;
     font-weight:600;
-    color:var(--ink);
     overflow-wrap:anywhere;
     -webkit-user-select:all;
     user-select:all;
@@ -336,14 +806,13 @@
   }
   .manual p{margin-top:6px;font-size:11.5px;color:var(--mute)}
 
-  /* ============ footer ============ */
   .foot{
     display:flex;
     flex-wrap:wrap;
     justify-content:space-between;
     gap:4px 16px;
-    margin-top:44px;
-    font-size:12px;
+    margin-top:34px;
+    font-size:11.5px;
     color:var(--mute);
   }
 </style>
@@ -352,122 +821,492 @@
 
 <div class="page">
 
-  <!-- ===== header (profile) ===== -->
-  <header class="head">
-    <h1 class="name">눌이<span class="latin">Nuli</span></h1>
-    <p class="role">유튜브 롱폼 영상편집자</p>
-    <p class="tagline">버튜버 · 저챗 · 종합게임 롱폼 편집</p>
+  <!-- ===== hero ===== -->
+  <header class="hero">
+    <div class="hero-top">
+      <div class="hero-id">
+        <img class="avatar" src="thumbs/avatar.jpg" alt="강유빈 프로필 이미지" width="62" height="62" onerror="this.style.display='none'" />
+        <div>
+          <p class="eyebrow">VIDEO EDITOR · 편집감독</p>
+          <h1 class="name">강유빈<span class="latin">Kang Yubin</span></h1>
+          <p class="alias">활동명 눌이<span class="dot">·</span>Nule</p>
+        </div>
+      </div>
+      <div class="hero-mark" aria-hidden="true">
+        <div class="bar"></div>
+        <p class="txt">SENSE<b>TRENDY</b></p>
+      </div>
+    </div>
 
-    <div class="head-contact">
-      <span class="hc">
-        <span class="k">Discord</span>
-        <span class="v">Nuleyo</span>
-        <button class="copy" type="button" data-copy="Nuleyo" aria-label="디스코드 아이디 Nuleyo 복사"><span class="lbl">복사</span></button>
-      </span>
-      <span class="hc">
+    <p class="hero-lead">
+      영상 속 작은 디테일 하나에도 분위기를 담고, <b>센스 있는 편집</b>으로 보는 이로 하여금 영상 속으로 빠져들게 합니다.
+      트렌드를 읽는 감각과 섬세한 시선, <b>“영상에 생명을 불어넣는다”</b>는 마음가짐으로 편집합니다.
+    </p>
+
+    <div class="chips">
+      <span class="chip">
         <span class="k">Email</span>
         <span class="v">tivmfks13@naver.com</span>
         <button class="copy" type="button" data-copy="tivmfks13@naver.com" aria-label="이메일 주소 복사"><span class="lbl">복사</span></button>
+      </span>
+      <span class="chip">
+        <span class="k">TEL</span>
+        <span class="v">010-6509-4628</span>
+        <button class="copy" type="button" data-copy="010-6509-4628" aria-label="전화번호 복사"><span class="lbl">복사</span></button>
+      </span>
+      <span class="chip">
+        <span class="k">Discord</span>
+        <span class="v">Nuleyo</span>
+        <button class="copy" type="button" data-copy="Nuleyo" aria-label="디스코드 아이디 Nuleyo 복사"><span class="lbl">복사</span></button>
       </span>
     </div>
   </header>
 
   <main>
 
-    <!-- ===== 01 work ===== -->
-    <section class="sec" id="work">
+    <!-- ===== 01 기본 사항 ===== -->
+    <section class="sec" id="profile">
       <div class="sec-head">
         <span class="num">01</span>
-        <h2>Work<span class="ko">포트폴리오</span></h2>
+        <h2>기본 사항<span class="ko">Profile · Skills · Experience</span></h2>
       </div>
-
-      <!-- 작업물 영상 링크가 들어갈 슬롯 4개 -->
-      <div class="works">
-
-        <article class="work">
-          <div class="frame" aria-hidden="true"><span class="soon">준비 중</span></div>
-          <div class="work-body">
-            <span class="tag">버튜버 · 저챗</span>
-            <h3>저챗 하이라이트 롱폼</h3>
-          </div>
-        </article>
-
-        <article class="work">
-          <div class="frame" aria-hidden="true"><span class="soon">준비 중</span></div>
-          <div class="work-body">
-            <span class="tag">종합게임</span>
-            <h3>종겜 풀영상</h3>
-          </div>
-        </article>
-
-        <article class="work">
-          <div class="frame" aria-hidden="true"><span class="soon">준비 중</span></div>
-          <div class="work-body">
-            <span class="tag">합방</span>
-            <h3>합방 티키타카 롱폼</h3>
-          </div>
-        </article>
-
-        <article class="work">
-          <div class="frame" aria-hidden="true"><span class="soon">준비 중</span></div>
-          <div class="work-body">
-            <span class="tag">숏폼 · 클립</span>
-            <h3>숏폼 / 클립</h3>
-          </div>
-        </article>
-
-      </div>
-    </section>
-
-    <!-- ===== 02 about & skills ===== -->
-    <section class="sec" id="about">
-      <div class="sec-head">
-        <span class="num">02</span>
-        <h2>About &amp; Skills<span class="ko">소개 및 작업 역량</span></h2>
-      </div>
-
-      <p class="lead">
-        유튜브 롱폼을 중심으로 <b>버튜버 · 저챗 · 종합게임</b> 채널의 영상을 편집합니다.
-        편집점이 없는 통짜 원본도 흐름을 잡아 컷편집하고, 예능 자막과 사운드까지 한 편에 정리합니다.
+      <p class="sec-lead">
+        공공기관·브랜드·크리에이터 채널에서 <b>컷·자막·사운드</b>를 아우르는 롱폼 편집을 해 왔습니다.
+        촬영 현장을 직접 겪어 본 경험으로 원본의 흐름을 읽고, 편집감독으로 프로젝트 전체를 마무리합니다.
       </p>
 
-      <dl class="skills">
-        <div class="skill">
-          <dt>영상 규격</dt>
-          <dd>1080p · 60fps 유튜브 롱폼 편집</dd>
+      <div class="pgrid">
+        <div>
+          <p class="sub">SKILLS · TOOLS</p>
+          <div class="skills">
+            <div class="skill">
+              <span class="nm">Adobe Premiere Pro</span>
+              <span class="lv">100%</span>
+              <span class="bar"><i data-level="100"></i></span>
+            </div>
+            <div class="skill">
+              <span class="nm">Adobe After Effects</span>
+              <span class="lv">80%</span>
+              <span class="bar"><i data-level="80"></i></span>
+            </div>
+          </div>
+          <p class="pill">JLPT 일본어 자격증 보유</p>
+
+          <p class="sub" style="margin-top:24px">INFO</p>
+          <div class="rows">
+            <div class="row">
+              <span class="k">이름</span>
+              <span class="v">강유빈 (눌이 · Nule)</span>
+            </div>
+            <div class="row">
+              <span class="k">지역</span>
+              <span class="v">SEOUL, SOUTH KOREA</span>
+            </div>
+            <div class="row">
+              <span class="k">MAIL</span>
+              <span class="v">tivmfks13@naver.com</span>
+              <button class="copy" type="button" data-copy="tivmfks13@naver.com" aria-label="이메일 주소 복사"><span class="lbl">복사</span></button>
+            </div>
+            <div class="row">
+              <span class="k">TEL</span>
+              <span class="v">010-6509-4628</span>
+              <button class="copy" type="button" data-copy="010-6509-4628" aria-label="전화번호 복사"><span class="lbl">복사</span></button>
+            </div>
+          </div>
         </div>
-        <div class="skill">
-          <dt>컷편집</dt>
-          <dd>편집점 없는 통짜 원본도 흐름에 맞춰 컷편집 · 구성</dd>
+
+        <div>
+          <p class="sub">EXPERIENCE</p>
+          <ul class="tl">
+            <li>
+              <span class="org">주일한국대사관 <span class="when">2024.08 – 2024.12</span></span>
+              <p class="what">
+                <b>편집자 · 편집감독.</b> 총 10편 제작 진행, 서브 촬영 참여, 편집감독으로 프로젝트 담당 및 진행.
+                컷·자막·BGM·효과음 전반을 총괄해 완성도를 관리했습니다.
+              </p>
+            </li>
+            <li>
+              <span class="org">걱정말아요 서울 <span class="when">2021 – 2024</span></span>
+              <p class="what">
+                <b>편집자.</b> 컷, 자막, 효과음 등 편집 전반을 담당하며 결과물을 완성했습니다.
+              </p>
+            </li>
+            <li>
+              <span class="org">동갑내기영농일기</span>
+              <p class="what">
+                <b>편집자.</b> 컷·자막·BGM·효과음 등 편집 전반을 총괄하며 영상의 흐름과 리듬, 몰입도를 고려한 연출을 설계했습니다.
+                의뢰자와의 지속적인 소통으로 완성도를 높였습니다.
+              </p>
+            </li>
+            <li>
+              <span class="org">수연이네</span>
+              <p class="what">
+                <b>틱톡 채널 관리 · 광고 · 일상 릴스 촬영 및 편집 담당.</b> 채널 운영과 콘텐츠 기획부터 촬영·편집까지 맡았습니다.
+              </p>
+            </li>
+          </ul>
         </div>
-        <div class="skill">
-          <dt>자막 · 사운드</dt>
-          <dd>예능 자막, BGM, 효과음까지 사운드 디자인</dd>
-        </div>
-        <div class="skill">
-          <dt>채널 분야</dt>
-          <dd>버튜버 · 저챗 · 종합게임 · 합방 채널 작업</dd>
-        </div>
-      </dl>
+      </div>
     </section>
 
-    <!-- ===== 03 contact ===== -->
-    <section class="sec" id="contact">
+    <!-- ===== 02 대표 작업물 ===== -->
+    <section class="sec" id="featured">
+      <div class="sec-head">
+        <span class="num">02</span>
+        <h2>대표 작업물<span class="ko">Featured Work</span></h2>
+      </div>
+      <p class="sec-lead">
+        프로젝트 전체를 맡아 편집한 대표 작업입니다. 카드를 누르면 <b>유튜브에서 바로 재생</b>됩니다.
+      </p>
+
+      <div class="feat-grid">
+
+        <a class="feat feat-big" href="https://youtu.be/zVJlOjUtw-Y" target="_blank" rel="noopener noreferrer">
+          <div class="thumb" data-label="주일한국대사관 · 캉캉Tube">
+            <img src="thumbs/embassy-01.jpg" data-yt="zVJlOjUtw-Y" alt="주일한국대사관 캉캉Tube — 본장의 떡볶이 먹어보기 EP.01 썸네일" onerror="thumbErr(this)" />
+            <span class="scrim"></span>
+            <span class="badge">PROJECT 01</span>
+            <span class="play">영상 보기</span>
+          </div>
+          <div class="feat-body">
+            <span class="kicker">주일한국대사관 · 캉캉Tube (カンカンTube)</span>
+            <h3>총 10편 프로젝트, 편집감독으로 참여</h3>
+            <p class="desc">
+              총 10편의 콘텐츠 제작을 주도하며 프로젝트 전반의 완성도와 일관성을 관리했습니다.
+              서브 촬영으로 현장 흐름을 파악해 편집에 반영했고, 편집 감독으로서 컷·자막·BGM·효과음 등 전반적인 편집을 총괄해 결과물을 완성했습니다.
+            </p>
+            <ul class="facts">
+              <li>10편 제작</li>
+              <li>서브 촬영 참여</li>
+              <li>편집 감독</li>
+            </ul>
+          </div>
+        </a>
+
+        <a class="feat" href="https://youtu.be/hxrknltBjYk" target="_blank" rel="noopener noreferrer">
+          <div class="thumb" data-label="걱정말아요 서울">
+            <img src="thumbs/seoul-01.jpg" data-yt="hxrknltBjYk" alt="걱정말아요 서울 — 황현희 편 썸네일" onerror="thumbErr(this)" />
+            <span class="scrim"></span>
+            <span class="badge">PROJECT 02</span>
+            <span class="play">영상 보기</span>
+          </div>
+          <div class="feat-body">
+            <span class="kicker">걱정말아요 서울 (2021 – 2024)</span>
+            <h3>서울시 토크 콘텐츠, 편집 전반 담당</h3>
+            <p class="desc">
+              스튜디오에 게스트를 모시고 이야기를 나누는 롱폼. 컷, 자막, 효과음 등 편집 전반을 담당하며 결과물을 완성했습니다.
+            </p>
+            <ul class="facts">
+              <li>2021 – 2024</li>
+              <li>토크 롱폼</li>
+            </ul>
+          </div>
+        </a>
+
+        <a class="feat" href="https://youtu.be/Oi8rSUNryhU" target="_blank" rel="noopener noreferrer">
+          <div class="thumb" data-label="동갑내기영농일기">
+            <img src="thumbs/farm-01.jpg" data-yt="Oi8rSUNryhU" alt="동갑내기영농일기 — 예비소집일 편 썸네일" onerror="thumbErr(this)" />
+            <span class="scrim"></span>
+            <span class="badge">PROJECT 03</span>
+            <span class="play">영상 보기</span>
+          </div>
+          <div class="feat-body">
+            <span class="kicker">동갑내기영농일기</span>
+            <h3>시골일상 브이로그, 편집 전반 총괄</h3>
+            <p class="desc">
+              컷·자막·BGM·효과음을 포함한 편집 전반을 총괄하며, 영상의 흐름과 리듬, 몰입도를 고려한 자연스러운 연출을 설계했습니다.
+            </p>
+            <ul class="facts">
+              <li>컷 · 자막 · BGM</li>
+              <li>일상 브이로그</li>
+            </ul>
+          </div>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- ===== 03 이외 작업물 ===== -->
+    <section class="sec" id="more">
       <div class="sec-head">
         <span class="num">03</span>
-        <h2>Contact<span class="ko">연락처</span></h2>
+        <h2>이외 작업물<span class="ko">More Work</span></h2>
+      </div>
+      <p class="sec-lead">
+        카테고리별로 옆으로 넘겨 보세요. <b>마우스로 끌거나 스와이프</b>, 또는 좌우 화살표로 넘길 수 있습니다.
+        카드를 누르면 영상이 열립니다.
+      </p>
+
+      <div class="catnav" aria-label="작업물 카테고리">
+        <button type="button" data-target="cat-talk" aria-current="true">저챗</button>
+        <button type="button" data-target="cat-game" aria-current="false">게임</button>
+        <button type="button" data-target="cat-content" aria-current="false">컨텐츠</button>
       </div>
 
+      <div class="rail-wrap">
+
+        <!-- 저챗 -->
+        <article class="cat" id="cat-talk">
+          <div class="cat-head">
+            <div class="tt">
+              <h3>저챗 <span class="en">TALK</span> <span class="cnt">4편</span></h3>
+              <p class="cd">게스트와 마주 앉아 이야기를 나누는 토크·인터뷰 롱폼. 컷·자막·효과음 편집 전반을 담당했습니다.</p>
+            </div>
+            <div class="arrows">
+              <button type="button" data-dir="-1" aria-label="저챗 이전 작업물">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+              </button>
+              <button type="button" data-dir="1" aria-label="저챗 다음 작업물">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="rail" data-rail aria-label="저챗 작업물 목록">
+            <a class="vcard" href="https://youtu.be/hxrknltBjYk" target="_blank" rel="noopener noreferrer">
+              <span class="vthumb" data-label="걱정말아요 서울">
+                <img src="thumbs/seoul-01.jpg" data-yt="hxrknltBjYk" alt="걱정말아요 서울 — 서울시 라면 편 썸네일" loading="lazy" onerror="thumbErr(this)" />
+                <span class="vsrc">YouTube</span>
+              </span>
+              <span class="vmeta">
+                <span class="vtag">걱정말아요 서울</span>
+                <span class="vtitle">"끓여오세요!" 방송 중 서울시 라면 먹고 싶다고 생떼부리는 황현희 (f. 서울시 굿즈, 하슈랜드)｜걱말서 풀버전</span>
+              </span>
+            </a>
+
+            <a class="vcard" href="https://youtu.be/-DiNyzJn5ew" target="_blank" rel="noopener noreferrer">
+              <span class="vthumb" data-label="걱정말아요 서울">
+                <img src="thumbs/seoul-02.jpg" data-yt="-DiNyzJn5ew" alt="걱정말아요 서울 — 디지털 약자 편 썸네일" loading="lazy" onerror="thumbErr(this)" />
+                <span class="vsrc">YouTube</span>
+              </span>
+              <span class="vmeta">
+                <span class="vtag">걱정말아요 서울</span>
+                <span class="vtitle">야구 예매, 키오스크 주문 등 소외된 디지털 약자 증가 해결 방법이 있다?!｜걱말서 풀버전</span>
+              </span>
+            </a>
+
+            <a class="vcard" href="https://youtu.be/SbZlz3XJco0" target="_blank" rel="noopener noreferrer">
+              <span class="vthumb" data-label="걱정말아요 서울">
+                <img src="thumbs/seoul-03.jpg" data-yt="SbZlz3XJco0" alt="걱정말아요 서울 — 그림 심리 테스트 편 썸네일" loading="lazy" onerror="thumbErr(this)" />
+                <span class="vsrc">YouTube</span>
+              </span>
+              <span class="vmeta">
+                <span class="vtag">걱정말아요 서울</span>
+                <span class="vtitle">그림 심리 테스트 불신하던 황현희가 맹신하게 된 사연은?! (f. 미술치료사 유지연)｜걸말서 풀버전</span>
+              </span>
+            </a>
+
+            <a class="vcard" href="https://youtu.be/NxjHG9JQuRs" target="_blank" rel="noopener noreferrer">
+              <span class="vthumb" data-label="주일한국대사관 · 캉캉Tube">
+                <img src="thumbs/embassy-03.jpg" data-yt="NxjHG9JQuRs" alt="주일한국대사관 캉캉Tube — 한국 대학생 본음 토크 썸네일" loading="lazy" onerror="thumbErr(this)" />
+                <span class="vsrc">YouTube</span>
+              </span>
+              <span class="vmeta">
+                <span class="vtag">주일한국대사관 캉캉Tube</span>
+                <span class="vtitle">韓国の大学生と本音トーク！文化、学び、そして生活のリアル</span>
+              </span>
+            </a>
+          </div>
+        </article>
+
+        <!-- 게임 -->
+        <article class="cat" id="cat-game">
+          <div class="cat-head">
+            <div class="tt">
+              <h3>게임 <span class="en">GAME</span> <span class="cnt">3편</span></h3>
+              <p class="cd">게임 크리에이터 채널의 플레이·리뷰 롱폼 편집. 웃음 타이밍과 장면 전환을 살려 편집했습니다.</p>
+            </div>
+            <div class="arrows">
+              <button type="button" data-dir="-1" aria-label="게임 이전 작업물">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+              </button>
+              <button type="button" data-dir="1" aria-label="게임 다음 작업물">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="rail" data-rail aria-label="게임 작업물 목록">
+            <a class="vcard" href="https://youtu.be/w2WUscRkdXo" target="_blank" rel="noopener noreferrer">
+              <span class="vthumb" data-label="LookSam">
+                <img src="thumbs/creator-01.jpg" data-yt="w2WUscRkdXo" alt="LookSam — 로블록스 하는 MZ 삼촌 썸네일" loading="lazy" onerror="thumbErr(this)" />
+                <span class="vsrc">YouTube</span>
+              </span>
+              <span class="vmeta">
+                <span class="vtag">LookSam</span>
+                <span class="vtitle">로블록스 하는 MZ 삼촌</span>
+              </span>
+            </a>
+
+            <a class="vcard" href="https://youtu.be/c-_rJh6iTdE" target="_blank" rel="noopener noreferrer">
+              <span class="vthumb" data-label="LookSam">
+                <img src="thumbs/creator-02.jpg" data-yt="c-_rJh6iTdE" alt="LookSam — GTA 오리지널 음악 감상회 썸네일" loading="lazy" onerror="thumbErr(this)" />
+                <span class="vsrc">YouTube</span>
+              </span>
+              <span class="vmeta">
+                <span class="vtag">LookSam</span>
+                <span class="vtitle">음악력 높은 GTA의 오리지널 음악 감상회</span>
+              </span>
+            </a>
+
+            <a class="vcard" href="https://youtu.be/ZBJKoG5gri0" target="_blank" rel="noopener noreferrer">
+              <span class="vthumb" data-label="쌍튜브">
+                <img src="thumbs/creator-03.jpg" data-yt="ZBJKoG5gri0" alt="쌍튜브 — 다잉 라이트: 더 비스트 썸네일" loading="lazy" onerror="thumbErr(this)" />
+                <span class="vsrc">YouTube</span>
+              </span>
+              <span class="vmeta">
+                <span class="vtag">쌍튜브</span>
+                <span class="vtitle">좀비 게임은 절대 못참는 사람의 [다잉 라이트: 더 비스트]</span>
+              </span>
+            </a>
+          </div>
+        </article>
+
+        <!-- 컨텐츠 -->
+        <article class="cat" id="cat-content">
+          <div class="cat-head">
+            <div class="tt">
+              <h3>컨텐츠 <span class="en">CONTENTS</span> <span class="cnt">8편</span></h3>
+              <p class="cd">공공기관·브랜드·일상 채널의 기획 콘텐츠 롱폼과 숏폼(릴스). 기획 의도에 맞춰 흐름을 잡고 편집했습니다.</p>
+            </div>
+            <div class="arrows">
+              <button type="button" data-dir="-1" aria-label="컨텐츠 이전 작업물">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+              </button>
+              <button type="button" data-dir="1" aria-label="컨텐츠 다음 작업물">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="rail" data-rail aria-label="컨텐츠 작업물 목록">
+            <a class="vcard" href="https://youtu.be/zVJlOjUtw-Y" target="_blank" rel="noopener noreferrer">
+              <span class="vthumb" data-label="주일한국대사관 · 캉캉Tube">
+                <img src="thumbs/embassy-01.jpg" data-yt="zVJlOjUtw-Y" alt="주일한국대사관 캉캉Tube — 본장의 떡볶이 편 썸네일" loading="lazy" onerror="thumbErr(this)" />
+                <span class="vsrc">YouTube</span>
+              </span>
+              <span class="vmeta">
+                <span class="vtag">주일한국대사관 캉캉Tube</span>
+                <span class="vtitle">韓国伝統手芸品作りに挑戦❕feat. 長～～～いトッポッキ</span>
+              </span>
+            </a>
+
+            <a class="vcard" href="https://youtu.be/hpnqq1GifBg" target="_blank" rel="noopener noreferrer">
+              <span class="vthumb" data-label="주일한국대사관 · 캉캉Tube">
+                <img src="thumbs/embassy-02.jpg" data-yt="hpnqq1GifBg" alt="주일한국대사관 캉캉Tube — HiKR Ground M/V 촬영 편 썸네일" loading="lazy" onerror="thumbErr(this)" />
+                <span class="vsrc">YouTube</span>
+              </span>
+              <span class="vmeta">
+                <span class="vtag">주일한국대사관 캉캉Tube</span>
+                <span class="vtitle">K-pop好きにはたまらない❣HiKR GroundでM/V風に撮影に挑戦！</span>
+              </span>
+            </a>
+
+            <a class="vcard" href="https://youtu.be/Oi8rSUNryhU" target="_blank" rel="noopener noreferrer">
+              <span class="vthumb" data-label="동갑내기영농일기">
+                <img src="thumbs/farm-01.jpg" data-yt="Oi8rSUNryhU" alt="동갑내기영농일기 — 예비소집일 편 썸네일" loading="lazy" onerror="thumbErr(this)" />
+                <span class="vsrc">YouTube</span>
+              </span>
+              <span class="vmeta">
+                <span class="vtag">동갑내기영농일기</span>
+                <span class="vtitle">초등학교 학부모가 된 영농부부🔥｜예비소집일 현실 공개🎒｜시골일상🌱</span>
+              </span>
+            </a>
+
+            <a class="vcard" href="https://youtu.be/m8vlVZruPqE" target="_blank" rel="noopener noreferrer">
+              <span class="vthumb" data-label="동갑내기영농일기">
+                <img src="thumbs/farm-02.jpg" data-yt="m8vlVZruPqE" alt="동갑내기영농일기 — 볏짚 편 썸네일" loading="lazy" onerror="thumbErr(this)" />
+                <span class="vsrc">YouTube</span>
+              </span>
+              <span class="vmeta">
+                <span class="vtag">동갑내기영농일기</span>
+                <span class="vtitle">드디어 볏짚을 구한 영농부부🔥｜그동안 왜 못 구했을까?🤨｜시골일상</span>
+              </span>
+            </a>
+          </div>
+
+          <div class="cat-head" style="margin-top:18px">
+            <div class="tt">
+              <h3 style="font-size:14.5px">수연이네 <span class="en">SHORTS · REELS</span> <span class="cnt">4편</span></h3>
+              <p class="cd">틱톡 채널 관리와 함께 기획·촬영·편집을 맡았던 일상 숏폼(인스타그램 릴스).</p>
+            </div>
+          </div>
+
+          <div class="rail reels" data-rail aria-label="수연이네 숏폼 릴스 목록">
+            <a class="vcard" href="https://www.instagram.com/reel/DMnGmoWh90j/" target="_blank" rel="noopener noreferrer">
+              <span class="vthumb" data-label="수연이네 릴스">
+                <img src="thumbs/reel-01.jpg" alt="수연이네 인스타그램 릴스 01 썸네일" loading="lazy" onerror="thumbErr(this)" />
+                <span class="vsrc">Instagram</span>
+              </span>
+              <span class="vmeta">
+                <span class="vtag">수연이네 · Instagram</span>
+                <span class="vtitle">릴스 01</span>
+              </span>
+            </a>
+
+            <a class="vcard" href="https://www.instagram.com/reel/DK3Eovgha0n/" target="_blank" rel="noopener noreferrer">
+              <span class="vthumb" data-label="수연이네 릴스">
+                <img src="thumbs/reel-02.jpg" alt="수연이네 인스타그램 릴스 02 썸네일" loading="lazy" onerror="thumbErr(this)" />
+                <span class="vsrc">Instagram</span>
+              </span>
+              <span class="vmeta">
+                <span class="vtag">수연이네 · Instagram</span>
+                <span class="vtitle">릴스 02</span>
+              </span>
+            </a>
+
+            <a class="vcard" href="https://www.instagram.com/reel/DLORceCBbcg/" target="_blank" rel="noopener noreferrer">
+              <span class="vthumb" data-label="수연이네 릴스">
+                <img src="thumbs/reel-03.jpg" alt="수연이네 인스타그램 릴스 03 썸네일" loading="lazy" onerror="thumbErr(this)" />
+                <span class="vsrc">Instagram</span>
+              </span>
+              <span class="vmeta">
+                <span class="vtag">수연이네 · Instagram</span>
+                <span class="vtitle">릴스 03</span>
+              </span>
+            </a>
+
+            <a class="vcard" href="https://www.instagram.com/reel/DSEAtedEulQ/" target="_blank" rel="noopener noreferrer">
+              <span class="vthumb" data-label="수연이네 릴스">
+                <img src="thumbs/reel-04.jpg" alt="수연이네 인스타그램 릴스 04 썸네일" loading="lazy" onerror="thumbErr(this)" />
+                <span class="vsrc">Instagram</span>
+              </span>
+              <span class="vmeta">
+                <span class="vtag">수연이네 · Instagram</span>
+                <span class="vtitle">릴스 04</span>
+              </span>
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===== 04 연락처 ===== -->
+    <section class="sec" id="contact">
+      <div class="sec-head">
+        <span class="num">04</span>
+        <h2>연락처<span class="ko">Contact</span></h2>
+      </div>
+      <p class="contact-lead">
+        롱폼 · 숏폼 편집 문의는 메일이나 디스코드로 주세요. 작업 일정과 원본 길이를 함께 알려 주시면 바로 답변드립니다.
+      </p>
+
       <div class="contact">
-        <div class="crow">
-          <span class="k">Discord</span>
-          <span class="v">Nuleyo</span>
-          <button class="copy" type="button" data-copy="Nuleyo" aria-label="디스코드 아이디 Nuleyo 복사"><span class="lbl">복사</span></button>
-        </div>
         <div class="crow">
           <span class="k">Email</span>
           <span class="v">tivmfks13@naver.com</span>
           <button class="copy" type="button" data-copy="tivmfks13@naver.com" aria-label="이메일 주소 복사"><span class="lbl">복사</span></button>
+        </div>
+        <div class="crow">
+          <span class="k">TEL</span>
+          <span class="v">010-6509-4628</span>
+          <button class="copy" type="button" data-copy="010-6509-4628" aria-label="전화번호 복사"><span class="lbl">복사</span></button>
+        </div>
+        <div class="crow">
+          <span class="k">Discord</span>
+          <span class="v">Nuleyo</span>
+          <button class="copy" type="button" data-copy="Nuleyo" aria-label="디스코드 아이디 Nuleyo 복사"><span class="lbl">복사</span></button>
         </div>
       </div>
 
@@ -480,8 +1319,8 @@
   </main>
 
   <footer class="foot">
-    <span>© 2026 눌이 (Nuli)</span>
-    <span>유튜브 롱폼 영상편집</span>
+    <span>© 2026 강유빈 (눌이 · Nule)</span>
+    <span>영상편집 · 편집감독 · Sense &amp; Trendy</span>
   </footer>
 
 </div>
@@ -490,6 +1329,7 @@
 (function () {
   'use strict';
 
+  /* ---------- 복사 ---------- */
   var manual = document.getElementById('manual');
   var manualInput = document.getElementById('manualInput');
 
@@ -546,6 +1386,141 @@
       }
     });
   });
+
+  /* ---------- 스킬 바 ---------- */
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  Array.prototype.forEach.call(document.querySelectorAll('.bar i'), function (el) {
+    var w = (el.getAttribute('data-level') || '0') + '%';
+    if (reduce || !('IntersectionObserver' in window)) {
+      el.style.width = w;
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { el.style.width = w; io.disconnect(); }
+      });
+    }, { threshold: 0.35 });
+    io.observe(el);
+  });
+
+  /* ---------- 가로 목록 (드래그 · 화살표 · 스와이프) ---------- */
+  function initRail(cat) {
+    var rail = cat.querySelector('[data-rail]');
+    if (!rail) return null;
+    var btns = cat.querySelectorAll('.arrows button');
+    var prev = btns[0], next = btns[1];
+
+    function step() {
+      return Math.max(180, Math.round(rail.clientWidth * 0.85));
+    }
+    function update() {
+      var max = rail.scrollWidth - rail.clientWidth;
+      if (prev) prev.disabled = rail.scrollLeft <= 2;
+      if (next) next.disabled = rail.scrollLeft >= max - 2;
+    }
+
+    if (prev) prev.addEventListener('click', function () {
+      rail.scrollBy({ left: -step(), behavior: 'smooth' });
+    });
+    if (next) next.addEventListener('click', function () {
+      rail.scrollBy({ left: step(), behavior: 'smooth' });
+    });
+    rail.addEventListener('scroll', update, { passive: true });
+
+    var down = false, moved = false, startX = 0, startLeft = 0, dragEnd = 0;
+
+    rail.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'touch') return;      /* 모바일은 기본 터치 스와이프 */
+      if (e.button !== 0) return;
+      down = true;
+      moved = false;
+      startX = e.clientX;
+      startLeft = rail.scrollLeft;
+      rail.classList.add('dragging');
+      if (e.cancelable) e.preventDefault();       /* 드래그 중 글자 선택 방지 */
+    });
+
+    rail.addEventListener('pointermove', function (e) {
+      if (!down) return;
+      var dx = e.clientX - startX;
+      if (Math.abs(dx) > 5) moved = true;
+      if (moved) {
+        rail.scrollLeft = startLeft - dx;
+        if (e.cancelable) e.preventDefault();
+      }
+    });
+
+    function endDrag() {
+      if (!down) return;
+      down = false;
+      rail.classList.remove('dragging');
+      if (moved) dragEnd = Date.now();
+      moved = false;
+      update();
+    }
+    window.addEventListener('pointerup', endDrag);
+    window.addEventListener('pointercancel', endDrag);
+
+    /* 드래그 직후의 클릭은 링크 이동을 막는다 */
+    rail.addEventListener('click', function (e) {
+      if (Date.now() - dragEnd < 350) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    }, true);
+
+    rail.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { rail.scrollBy({ left: step(), behavior: 'smooth' }); e.preventDefault(); }
+      if (e.key === 'ArrowLeft') { rail.scrollBy({ left: -step(), behavior: 'smooth' }); e.preventDefault(); }
+    });
+    rail.setAttribute('tabindex', '0');
+    rail.setAttribute('role', 'group');
+    window.addEventListener('resize', update);
+
+    update();
+    return { rail: rail, update: update };
+  }
+
+  var rails = [];
+  Array.prototype.forEach.call(document.querySelectorAll('.cat'), function (cat) {
+    var r = initRail(cat);
+    if (r) rails.push(r);
+  });
+  setTimeout(function () { rails.forEach(function (r) { r.update(); }); }, 300);
+  window.addEventListener('load', function () { rails.forEach(function (r) { r.update(); }); });
+
+  /* ---------- 카테고리 바로가기 ---------- */
+  var navButtons = Array.prototype.slice.call(document.querySelectorAll('.catnav button'));
+  function setActive(id) {
+    navButtons.forEach(function (b) {
+      b.setAttribute('aria-current', b.getAttribute('data-target') === id ? 'true' : 'false');
+    });
+  }
+  navButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var el = document.getElementById(btn.getAttribute('data-target'));
+      if (!el) return;
+      setActive(el.id);
+      if (el.scrollIntoView) {
+        try { el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }
+        catch (e) { el.scrollIntoView(); }
+      }
+    });
+  });
+  if ('IntersectionObserver' in window) {
+    var seen = {};
+    var catIo = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        seen[en.target.id] = en.isIntersecting ? en.intersectionRatio : 0;
+      });
+      var best = null, bestV = 0;
+      Object.keys(seen).forEach(function (k) {
+        if (seen[k] > bestV) { bestV = seen[k]; best = k; }
+      });
+      if (best) setActive(best);
+    }, { rootMargin: '-72px 0px -55% 0px', threshold: [0.05, 0.2, 0.5] });
+    Array.prototype.forEach.call(document.querySelectorAll('.cat'), function (c) { catIo.observe(c); });
+  }
 })();
 </script>
 </body>
