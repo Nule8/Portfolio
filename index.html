@@ -12,6 +12,21 @@
 <meta property="og:description" content="강유빈(눌이) · 영상편집자 · 영상 편집 작업 포트폴리오." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230EA5E9'/%3E%3Cpath d='M22 44V20l20 24V20' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
 <link rel="stylesheet" href="fonts.css" />
+<script>
+/* 썸네일이 뜨지 않을 때: 로컬 썸네일 → 유튜브 썸네일 → 그라데이션 카드 (미니앱은 외부 네트워크가 막혀 있어 마지막 단계로 바로 간다) */
+window.thumbErr = function (img) {
+  var step = +(img.getAttribute('data-step') || 0);
+  if (step === 0 && img.getAttribute('data-yt')) {
+    img.setAttribute('data-step', '1');
+    img.src = 'https://i.ytimg.com/vi/' + img.getAttribute('data-yt') + '/hqdefault.jpg';
+    return;
+  }
+  img.setAttribute('data-step', '2');
+  img.style.display = 'none';
+  var box = img.parentNode;
+  if (box) box.classList.add('noimg');
+};
+</script>
 <style>
   /* ============ tokens ============ */
   :root{
@@ -338,6 +353,221 @@
     color:var(--mute);
   }
 
+  /* ============ 대표 작업물 카드 ============ */
+  .feat{
+    display:block;
+    min-width:0;
+    text-decoration:none;
+    color:inherit;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    overflow:hidden;
+    transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;
+  }
+  .feat:hover{
+    transform:translateY(-2px);
+    border-color:var(--accent-edge);
+    box-shadow:0 18px 40px -30px rgba(2,132,199,.8);
+  }
+  .thumb{
+    position:relative;
+    display:block;
+    aspect-ratio:16/9;
+    background:var(--soft);
+    overflow:hidden;
+  }
+  .thumb img{
+    position:absolute;
+    inset:0;
+    display:block;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:transform .55s ease;
+  }
+  .feat:hover .thumb img{transform:scale(1.035)}
+  .thumb .scrim{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(180deg,rgba(6,20,32,.02) 45%,rgba(6,20,32,.5));
+    pointer-events:none;
+  }
+  .badge{
+    position:absolute;
+    top:10px;left:10px;
+    padding:2px 7px;
+    border-radius:5px;
+    background:rgba(255,255,255,.92);
+    color:#0B1118;
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:.1em;
+    font-variant-numeric:tabular-nums;
+  }
+  .play{
+    position:absolute;
+    left:10px;bottom:10px;
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    padding:5px 11px 5px 9px;
+    border-radius:999px;
+    background:rgba(255,255,255,.94);
+    color:#0B1118;
+    font-size:11px;
+    font-weight:700;
+  }
+  .play::before{
+    content:"";
+    width:0;height:0;
+    border-style:solid;
+    border-width:4.5px 0 4.5px 7px;
+    border-color:transparent transparent transparent currentColor;
+  }
+  .thumb.noimg{background:linear-gradient(135deg,#0284C7,#0EA5E9 45%,#7DD3FC 100%)}
+  .thumb.noimg::before{
+    content:attr(data-label);
+    position:absolute;
+    inset:0;
+    display:grid;
+    place-items:center;
+    padding:0 14px;
+    text-align:center;
+    color:#fff;
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:.06em;
+    text-shadow:0 1px 3px rgba(0,0,0,.28);
+  }
+  .thumb.noimg .badge,.thumb.noimg .scrim,.thumb.noimg .play{display:none}
+  .feat-body{padding:13px 15px 16px;min-width:0}
+  .kicker{
+    display:block;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.04em;
+    color:var(--accent-ink);
+  }
+  .feat-body h3{
+    margin:5px 0 0;
+    font-family:var(--display);
+    font-weight:700;
+    font-size:14px;
+    line-height:1.45;
+    letter-spacing:-0.02em;
+    display:-webkit-box;
+    -webkit-line-clamp:3;
+    -webkit-box-orient:vertical;
+    overflow:hidden;
+  }
+
+  /* ============ 작업물 카드 (가로 레일) ============ */
+  .vcard{
+    flex:0 0 auto;
+    width:clamp(232px,66vw,300px);
+    min-width:0;
+    scroll-snap-align:start;
+    text-decoration:none;
+    color:inherit;
+  }
+  .vthumb{
+    position:relative;
+    display:block;
+    aspect-ratio:16/9;
+    border:1px solid var(--line);
+    border-radius:11px;
+    overflow:hidden;
+    background:var(--soft);
+    transition:border-color .2s ease,transform .25s ease,box-shadow .25s ease;
+  }
+  .vcard:hover .vthumb{
+    border-color:var(--accent-edge);
+    transform:translateY(-2px);
+    box-shadow:0 14px 30px -26px rgba(2,132,199,.9);
+  }
+  .vthumb img{
+    position:absolute;
+    inset:0;
+    display:block;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:transform .45s ease;
+  }
+  .vcard:hover .vthumb img{transform:scale(1.04)}
+  .vsrc{
+    position:absolute;
+    right:7px;bottom:7px;
+    display:inline-flex;
+    align-items:center;
+    gap:4px;
+    padding:2px 7px;
+    border-radius:4px;
+    background:rgba(11,17,24,.72);
+    color:#fff;
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:.04em;
+  }
+  .vsrc::before{
+    content:"";
+    width:0;height:0;
+    border-style:solid;
+    border-width:3.5px 0 3.5px 6px;
+    border-color:transparent transparent transparent #fff;
+  }
+  .vthumb.noimg{background:linear-gradient(135deg,#0284C7,#0EA5E9 50%,#7DD3FC 100%)}
+  .vthumb.noimg::before{
+    content:attr(data-label);
+    position:absolute;
+    inset:0;
+    display:grid;
+    place-items:center;
+    padding:0 12px;
+    text-align:center;
+    color:#fff;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.05em;
+    text-shadow:0 1px 3px rgba(0,0,0,.25);
+  }
+  .vthumb.noimg .vsrc{display:none}
+  .vmeta{display:block;padding:9px 2px 0;min-width:0}
+  .vtag{
+    display:block;
+    font-size:10.5px;
+    font-weight:700;
+    letter-spacing:.05em;
+    color:var(--accent-ink);
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .vtitle{
+    display:-webkit-box;
+    -webkit-line-clamp:2;
+    -webkit-box-orient:vertical;
+    overflow:hidden;
+    margin-top:3px;
+    font-size:12.8px;
+    font-weight:600;
+    line-height:1.5;
+    letter-spacing:-0.015em;
+  }
+  .cat-head .cnt{
+    font-family:var(--body);
+    font-size:11.5px;
+    font-weight:700;
+    color:var(--accent-ink);
+    font-variant-numeric:tabular-nums;
+  }
+  .more-note{
+    margin:-8px 0 18px;
+    font-size:11.5px;
+    color:var(--mute);
+  }
+
   /* ============ category rows ============ */
   .catnav{
     display:flex;
@@ -574,18 +804,46 @@
       </div>
 
       <div class="feat-grid">
-        <div class="slot">
-          <span class="no">01</span>
-          <span class="lbl">준비 중</span>
-        </div>
-        <div class="slot">
-          <span class="no">02</span>
-          <span class="lbl">준비 중</span>
-        </div>
-        <div class="slot">
-          <span class="no">03</span>
-          <span class="lbl">준비 중</span>
-        </div>
+
+        <a class="feat" href="https://www.youtube.com/watch?v=uBjOR3fLsaQ" target="_blank" rel="noopener noreferrer">
+          <div class="thumb" data-label="LookSam">
+            <img src="thumbs/uBjOR3fLsaQ.jpg" data-yt="uBjOR3fLsaQ" alt="LookSam — 2025 한미일 인기 음악 이상형월드컵 썸네일" onerror="thumbErr(this)" />
+            <span class="scrim"></span>
+            <span class="badge">01</span>
+            <span class="play">영상 보기</span>
+          </div>
+          <div class="feat-body">
+            <span class="kicker">컨텐츠 · LookSam</span>
+            <h3>2025년에도 들어봤습니다. 한국,미국,일본 중 우승자는 누구? | 2025 한미일 인기 음악 이상형월드컵</h3>
+          </div>
+        </a>
+
+        <a class="feat" href="https://youtu.be/vxx7LyRal_o?t=2" target="_blank" rel="noopener noreferrer">
+          <div class="thumb" data-label="니니아">
+            <img src="thumbs/vxx7LyRal_o.jpg" data-yt="vxx7LyRal_o" alt="니니아 — 버튜버가 10년만에 현실 친구를 만나면 썸네일" onerror="thumbErr(this)" />
+            <span class="scrim"></span>
+            <span class="badge">02</span>
+            <span class="play">영상 보기</span>
+          </div>
+          <div class="feat-body">
+            <span class="kicker">저챗 · 니니아</span>
+            <h3>버튜버가 10년만에 현실 친구를 만나면..</h3>
+          </div>
+        </a>
+
+        <a class="feat" href="https://youtu.be/zKFCzVuItXU" target="_blank" rel="noopener noreferrer">
+          <div class="thumb" data-label="쌍튜브">
+            <img src="thumbs/zKFCzVuItXU.jpg" data-yt="zKFCzVuItXU" alt="쌍튜브 — 데바데 막자 1편 썸네일" onerror="thumbErr(this)" />
+            <span class="scrim"></span>
+            <span class="badge">03</span>
+            <span class="play">영상 보기</span>
+          </div>
+          <div class="feat-body">
+            <span class="kicker">게임 · 쌍튜브</span>
+            <h3>이 익숙한 맛 오랜만이네; [데바데 막자 1편]</h3>
+          </div>
+        </a>
+
       </div>
     </section>
 
@@ -595,6 +853,8 @@
         <span class="num">03</span>
         <h2>이외 작업물<span class="ko">More Work</span></h2>
       </div>
+
+      <p class="more-note">전체 25편 · 대표 3편은 02, 나머지 22편은 아래 카테고리</p>
 
       <div class="catnav" aria-label="작업물 카테고리">
         <button type="button" data-target="cat-talk" aria-current="true">저챗</button>
@@ -608,7 +868,7 @@
         <article class="cat" id="cat-talk">
           <div class="cat-head">
             <div class="tt">
-              <h3>저챗 <span class="en">TALK</span></h3>
+              <h3>저챗 <span class="en">TALK</span> <span class="cnt">7편</span></h3>
             </div>
             <div class="arrows">
               <button type="button" data-dir="-1" aria-label="저챗 이전 작업물">
@@ -621,10 +881,76 @@
           </div>
 
           <div class="rail" data-rail aria-label="저챗 작업물 목록">
-            <div class="slot"><span class="lbl">업데이트 예정</span></div>
-            <div class="slot"><span class="lbl">업데이트 예정</span></div>
-            <div class="slot"><span class="lbl">업데이트 예정</span></div>
-            <div class="slot"><span class="lbl">업데이트 예정</span></div>
+            <a class="vcard" href="https://youtu.be/nWjrwBk8u7Q" target="_blank" rel="noopener noreferrer">
+              <span class="vthumb" data-label="니니아">
+                <img src="thumbs/nWjrwBk8u7Q.jpg" data-yt="nWjrwBk8u7Q" alt="니니아 — XX은 나에게 야동이었다 썸네일" loading="lazy" onerror="thumbErr(this)" />
+                <span class="vsrc">YouTube</span>
+              </span>
+              <span class="vmeta">
+                <span class="vtag">니니아</span>
+                <span class="vtitle">XX은 나에게 야동이었다</span>
+              </span>
+            </a>
+            <a class="vcard" href="https://youtu.be/C3oxp4ZzKwI" target="_blank" rel="noopener noreferrer">
+              <span class="vthumb" data-label="니니아">
+                <img src="thumbs/C3oxp4ZzKwI.jpg" data-yt="C3oxp4ZzKwI" alt="니니아 — 진짜 죽는 줄 알았습니다 썸네일" loading="lazy" onerror="thumbErr(this)" />
+                <span class="vsrc">YouTube</span>
+              </span>
+              <span class="vmeta">
+                <span class="vtag">니니아</span>
+                <span class="vtitle">진짜 죽는 줄 알았습니다.. (*실화)</span>
+              </span>
+            </a>
+            <a class="vcard" href="https://youtu.be/8WVumvMGyCk" target="_blank" rel="noopener noreferrer">
+              <span class="vthumb" data-label="시라유키 히나">
+                <img src="thumbs/8WVumvMGyCk.jpg" data-yt="8WVumvMGyCk" alt="시라유키 히나 — 둘이 무슨 사이야 썸네일" loading="lazy" onerror="thumbErr(this)" />
+                <span class="vsrc">YouTube</span>
+              </span>
+              <span class="vmeta">
+                <span class="vtag">시라유키 히나</span>
+                <span class="vtitle">둘이 무슨 사이야...?</span>
+              </span>
+            </a>
+            <a class="vcard" href="https://youtu.be/6rgfNERFuCo" target="_blank" rel="noopener noreferrer">
+              <span class="vthumb" data-label="아일라">
+                <img src="thumbs/6rgfNERFuCo.jpg" data-yt="6rgfNERFuCo" alt="아일라 — 내 손등에 키스 썸네일" loading="lazy" onerror="thumbErr(this)" />
+                <span class="vsrc">YouTube</span>
+              </span>
+              <span class="vmeta">
+                <span class="vtag">아일라</span>
+                <span class="vtitle">내 손등에 키스궤ㅋㅋㅋㅋㅋ</span>
+              </span>
+            </a>
+            <a class="vcard" href="https://youtu.be/diLTPYRQF3Q" target="_blank" rel="noopener noreferrer">
+              <span class="vthumb" data-label="아일라">
+                <img src="thumbs/diLTPYRQF3Q.jpg" data-yt="diLTPYRQF3Q" alt="아일라 — 몸이 바뀐 썸네일" loading="lazy" onerror="thumbErr(this)" />
+                <span class="vsrc">YouTube</span>
+              </span>
+              <span class="vmeta">
+                <span class="vtag">아일라</span>
+                <span class="vtitle">몸이 바뀐 빗뿕납빗</span>
+              </span>
+            </a>
+            <a class="vcard" href="https://youtu.be/c-xiTbXaHLQ" target="_blank" rel="noopener noreferrer">
+              <span class="vthumb" data-label="아오토라 유키">
+                <img src="thumbs/c-xiTbXaHLQ.jpg" data-yt="c-xiTbXaHLQ" alt="아오토라 유키 — 반갑어흥! 드디어 벗었습니다 썸네일" loading="lazy" onerror="thumbErr(this)" />
+                <span class="vsrc">YouTube</span>
+              </span>
+              <span class="vmeta">
+                <span class="vtag">아오토라 유키</span>
+                <span class="vtitle">반갑어흥! 드디어 벗었습니다</span>
+              </span>
+            </a>
+            <a class="vcard" href="https://youtu.be/pj4NeTfj6oo" target="_blank" rel="noopener noreferrer">
+              <span class="vthumb" data-label="티뭉">
+                <img src="thumbs/pj4NeTfj6oo.jpg" data-yt="pj4NeTfj6oo" alt="티뭉 — 합방 도중 출생의 비밀 썸네일" loading="lazy" onerror="thumbErr(this)" />
+                <span class="vsrc">YouTube</span>
+              </span>
+              <span class="vmeta">
+                <span class="vtag">티뭉</span>
+                <span class="vtitle">합방 도중 출생의 비밀 말해버린 버튜버</span>
+              </span>
+            </a>
           </div>
         </article>
 
@@ -632,7 +958,7 @@
         <article class="cat" id="cat-game">
           <div class="cat-head">
             <div class="tt">
-              <h3>게임 <span class="en">GAME</span></h3>
+              <h3>게임 <span class="en">GAME</span> <span class="cnt">8편</span></h3>
             </div>
             <div class="arrows">
               <button type="button" data-dir="-1" aria-label="게임 이전 작업물">
@@ -645,10 +971,86 @@
           </div>
 
           <div class="rail" data-rail aria-label="게임 작업물 목록">
-            <div class="slot"><span class="lbl">업데이트 예정</span></div>
-              <div class="slot"><span class="lbl">업데이트 예정</span></div>
-              <div class="slot"><span class="lbl">업데이트 예정</span></div>
-            <div class="slot"><span class="lbl">업데이트 예정</span></div>
+            <a class="vcard" href="https://youtu.be/isTIKkm0dWY" target="_blank" rel="noopener noreferrer">
+              <span class="vthumb" data-label="이로나냥 치카">
+                <img src="thumbs/isTIKkm0dWY.jpg" data-yt="isTIKkm0dWY" alt="이로나냥 치카 — 일단 범인부터 잡고 가 썸네일" loading="lazy" onerror="thumbErr(this)" />
+                <span class="vsrc">YouTube</span>
+              </span>
+              <span class="vmeta">
+                <span class="vtag">이로나냥 치카</span>
+                <span class="vtitle">일단 범인부터 잡고 가</span>
+              </span>
+            </a>
+            <a class="vcard" href="https://youtu.be/UAHK7QZPgT8" target="_blank" rel="noopener noreferrer">
+              <span class="vthumb" data-label="이로나냥 치카">
+                <img src="thumbs/UAHK7QZPgT8.jpg" data-yt="UAHK7QZPgT8" alt="이로나냥 치카 — 이거 깨면 노래 부르는 거야 썸네일" loading="lazy" onerror="thumbErr(this)" />
+                <span class="vsrc">YouTube</span>
+              </span>
+              <span class="vmeta">
+                <span class="vtag">이로나냥 치카</span>
+                <span class="vtitle">이거 깨면 노래 부르는 거야????</span>
+              </span>
+            </a>
+            <a class="vcard" href="https://youtu.be/Fyw_c3x13Ps" target="_blank" rel="noopener noreferrer">
+              <span class="vthumb" data-label="이로나냥 치카">
+                <img src="thumbs/Fyw_c3x13Ps.jpg" data-yt="Fyw_c3x13Ps" alt="이로나냥 치카 — 밤샘동 썸네일" loading="lazy" onerror="thumbErr(this)" />
+                <span class="vsrc">YouTube</span>
+              </span>
+              <span class="vmeta">
+                <span class="vtag">이로나냥 치카</span>
+                <span class="vtitle">밤샘동, 최고 분내는 내가 &quot;될게&quot;</span>
+              </span>
+            </a>
+            <a class="vcard" href="https://youtu.be/FuNuEcFN7Zc" target="_blank" rel="noopener noreferrer">
+              <span class="vthumb" data-label="이로나냥 치카">
+                <img src="thumbs/FuNuEcFN7Zc.jpg" data-yt="FuNuEcFN7Zc" alt="이로나냥 치카 — 밤샘동 두 번째 편 썸네일" loading="lazy" onerror="thumbErr(this)" />
+                <span class="vsrc">YouTube</span>
+              </span>
+              <span class="vmeta">
+                <span class="vtag">이로나냥 치카</span>
+                <span class="vtitle">밤샘동? 그게 뭔데 여긴 어쩐데 이건 무슨 게임인데!!!!! 나도 분내 시켜줘!!!!</span>
+              </span>
+            </a>
+            <a class="vcard" href="https://youtu.be/-TyT9gAkwgA" target="_blank" rel="noopener noreferrer">
+              <span class="vthumb" data-label="시아 SIA">
+                <img src="thumbs/-TyT9gAkwgA.jpg" data-yt="-TyT9gAkwgA" alt="시아 SIA — 니케 뉴비 첫 가챠 썸네일" loading="lazy" onerror="thumbErr(this)" />
+                <span class="vsrc">YouTube</span>
+              </span>
+              <span class="vmeta">
+                <span class="vtag">시아 SIA</span>
+                <span class="vtitle">니케 뉴비 첫 가챠!! 레전드 픽뚫 발생... [승리의 여신:니케]</span>
+              </span>
+            </a>
+            <a class="vcard" href="https://youtu.be/B5rMmWdedXA" target="_blank" rel="noopener noreferrer">
+              <span class="vthumb" data-label="김루야">
+                <img src="thumbs/B5rMmWdedXA.jpg" data-yt="B5rMmWdedXA" alt="김루야 — 촉각슈트 4D 마크 썸네일" loading="lazy" onerror="thumbErr(this)" />
+                <span class="vsrc">YouTube</span>
+              </span>
+              <span class="vmeta">
+                <span class="vtag">김루야</span>
+                <span class="vtitle">마인크래프트 데미지가 현실에서 느껴진다면? [촉각슈트 4D 마크]</span>
+              </span>
+            </a>
+            <a class="vcard" href="https://youtu.be/2ujv9GUXPj8" target="_blank" rel="noopener noreferrer">
+              <span class="vthumb" data-label="티뭉">
+                <img src="thumbs/2ujv9GUXPj8.jpg" data-yt="2ujv9GUXPj8" alt="티뭉 — 씨뜨플래닛 교수 취직 썸네일" loading="lazy" onerror="thumbErr(this)" />
+                <span class="vsrc">YouTube</span>
+              </span>
+              <span class="vmeta">
+                <span class="vtag">티뭉</span>
+                <span class="vtitle">호요버스 신작 게임 씨뜨플래닛 교수로 취직했습니다 (뉴비 필수시청)</span>
+              </span>
+            </a>
+            <a class="vcard" href="https://youtu.be/c-_rJh6iTdE?t=11" target="_blank" rel="noopener noreferrer">
+              <span class="vthumb" data-label="LookSam">
+                <img src="thumbs/c-_rJh6iTdE.jpg" data-yt="c-_rJh6iTdE" alt="LookSam — GTA 오리지널 음악 감상회 썸네일" loading="lazy" onerror="thumbErr(this)" />
+                <span class="vsrc">YouTube</span>
+              </span>
+              <span class="vmeta">
+                <span class="vtag">LookSam</span>
+                <span class="vtitle">음악력 높은 GTA의 오리지널 음악 감상회</span>
+              </span>
+            </a>
           </div>
         </article>
 
@@ -656,7 +1058,7 @@
         <article class="cat" id="cat-content">
           <div class="cat-head">
             <div class="tt">
-              <h3>컨텐츠 <span class="en">CONTENTS</span></h3>
+              <h3>컨텐츠 <span class="en">CONTENTS</span> <span class="cnt">7편</span></h3>
             </div>
             <div class="arrows">
               <button type="button" data-dir="-1" aria-label="컨텐츠 이전 작업물">
@@ -669,10 +1071,76 @@
           </div>
 
           <div class="rail" data-rail aria-label="컨텐츠 작업물 목록">
-            <div class="slot"><span class="lbl">업데이트 예정</span></div>
-              <div class="slot"><span class="lbl">업데이트 예정</span></div>
-              <div class="slot"><span class="lbl">업데이트 예정</span></div>
-            <div class="slot"><span class="lbl">업데이트 예정</span></div>
+            <a class="vcard" href="https://youtu.be/RZ8acMz47tU" target="_blank" rel="noopener noreferrer">
+              <span class="vthumb" data-label="LookSam">
+                <img src="thumbs/RZ8acMz47tU.jpg" data-yt="RZ8acMz47tU" alt="LookSam — 한국 발라드 월드컵 썸네일" loading="lazy" onerror="thumbErr(this)" />
+                <span class="vsrc">YouTube</span>
+              </span>
+              <span class="vmeta">
+                <span class="vtag">LookSam</span>
+                <span class="vtitle">발라드를 사랑한다면 보지마세요 | 한국 발라드 월드컵</span>
+              </span>
+            </a>
+            <a class="vcard" href="https://youtu.be/W2-ai6WOpPQ" target="_blank" rel="noopener noreferrer">
+              <span class="vthumb" data-label="LookSam">
+                <img src="thumbs/W2-ai6WOpPQ.jpg" data-yt="W2-ai6WOpPQ" alt="LookSam — 마에스트로 음악력 썸네일" loading="lazy" onerror="thumbErr(this)" />
+                <span class="vsrc">YouTube</span>
+              </span>
+              <span class="vmeta">
+                <span class="vtag">LookSam</span>
+                <span class="vtitle">이 남자의 음악력, 어디까지일까? | 마에스트로</span>
+              </span>
+            </a>
+            <a class="vcard" href="https://youtu.be/cU5rYHPQqUM" target="_blank" rel="noopener noreferrer">
+              <span class="vthumb" data-label="LookSam">
+                <img src="thumbs/cU5rYHPQqUM.jpg" data-yt="cU5rYHPQqUM" alt="LookSam — 배도라지 형님들과 섯다 한판 썸네일" loading="lazy" onerror="thumbErr(this)" />
+                <span class="vsrc">YouTube</span>
+              </span>
+              <span class="vmeta">
+                <span class="vtag">LookSam</span>
+                <span class="vtitle">착한 형들인 줄 알았던 배도라지 형님들과 섯다 한판</span>
+              </span>
+            </a>
+            <a class="vcard" href="https://youtu.be/5bEKyO5Zoyo" target="_blank" rel="noopener noreferrer">
+              <span class="vthumb" data-label="멋사유튜브">
+                <img src="thumbs/5bEKyO5Zoyo.jpg" data-yt="5bEKyO5Zoyo" alt="멋사유튜브 — 햄버거엔 아이스 아메리카노 썸네일" loading="lazy" onerror="thumbErr(this)" />
+                <span class="vsrc">YouTube</span>
+              </span>
+              <span class="vmeta">
+                <span class="vtag">멋사유튜브</span>
+                <span class="vtitle">햄버거엔 아이스 아메리카노</span>
+              </span>
+            </a>
+            <a class="vcard" href="https://youtu.be/9lFujTp9hGk" target="_blank" rel="noopener noreferrer">
+              <span class="vthumb" data-label="엘시">
+                <img src="thumbs/9lFujTp9hGk.jpg" data-yt="9lFujTp9hGk" alt="엘시 — 촉각슈트 첫 경험 썸네일" loading="lazy" onerror="thumbErr(this)" />
+                <span class="vsrc">YouTube</span>
+              </span>
+              <span class="vmeta">
+                <span class="vtag">엘시</span>
+                <span class="vtitle">촉각슈트 첫 경험 합니다..❤️</span>
+              </span>
+            </a>
+            <a class="vcard" href="https://youtu.be/7Y6zLhmG4MM" target="_blank" rel="noopener noreferrer">
+              <span class="vthumb" data-label="엘시">
+                <img src="thumbs/7Y6zLhmG4MM.jpg" data-yt="7Y6zLhmG4MM" alt="엘시 — 극장판 체인소 맨 레제편 감상평 썸네일" loading="lazy" onerror="thumbErr(this)" />
+                <span class="vsrc">YouTube</span>
+              </span>
+              <span class="vmeta">
+                <span class="vtag">엘시</span>
+                <span class="vtitle">'극장판 체인소 맨: 레제편' 엘시의 감상평은?!</span>
+              </span>
+            </a>
+            <a class="vcard" href="https://youtu.be/G-K1jHUs-ns" target="_blank" rel="noopener noreferrer">
+              <span class="vthumb" data-label="Re:AcT KR">
+                <img src="thumbs/G-K1jHUs-ns.jpg" data-yt="G-K1jHUs-ns" alt="Re:AcT KR — 리액트KR 핫클립 썸네일" loading="lazy" onerror="thumbErr(this)" />
+                <span class="vsrc">YouTube</span>
+              </span>
+              <span class="vmeta">
+                <span class="vtag">Re:AcT KR</span>
+                <span class="vtitle">왜 같이 안먹어줘ㅠㅠㅠ【리액트KR 핫클립】</span>
+              </span>
+            </a>
           </div>
         </article>
 
