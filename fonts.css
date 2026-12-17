@@ -1,4 +1,11 @@
-/* 눌이 포트폴리오 — 표시용 서체 (Paperlogy, SIL Open Font License) */
+/* 눌이 포트폴리오 — 서체 (Paperlogy, Pretendard / SIL Open Font License) */
+@font-face{
+  font-family:'Pretendard';
+  src:url('fonts/PretendardVariable.woff2') format('woff2');
+  font-weight:45 920;
+  font-style:normal;
+  font-display:swap;
+}
 @font-face{
   font-family:'Paperlogy';
   src:url('fonts/Paperlogy-7Bold.ttf') format('truetype');
